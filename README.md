@@ -152,6 +152,12 @@ Jujutsu (jj) version control for Git-compatible repos. Covers the mental model (
 
 Includes 13 reference files covering Git-to-jj command mapping, revset/fileset/template language specs, bookmark management, GitHub workflows, conflict handling, and more.
 
+### [llm-wiki](./llm-wiki/)
+
+Keep a project wiki that agents maintain and one owner reads: sources saved verbatim in `raw/`, one summary page per source in `sources/`, and topic pages that keep the owner's decisions apart from proposals and agent brainstorms. As-built pages change in the same commit as the code they describe; the git log is the wiki's change log.
+
+Covers four operations: setting a wiki up from templates, ingesting a source, answering from the wiki and filing answers back, and linting or compacting pages. Includes a dependency-free lint script for broken links and anchors, unlinked raw files, and stale indexes.
+
 ### [rust](./rust/)
 
 Rust guidance for idiomatic API design and implementation across ownership, errors, traits, type design, async/Tokio, atomics, unsafe, macros, testing, performance, serde, interop, and project structure.
@@ -296,6 +302,10 @@ Synthesizes guidance from:
 - [jjtask](https://github.com/Coobaha/jjtask) by Alexander Ryzhikov — anti-patterns and gotchas for agent use (MIT)
 - [sgai](https://github.com/sandgardenhq/sgai) by Sandgarden — Git-to-jj command mapping table (modified MIT)
 - [dotfiles jj-history-investigation](https://github.com/edmundmiller/dotfiles) by Edmund Miller — history investigation techniques (MIT)
+
+### llm-wiki
+
+Builds on Andrej Karpathy's [LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) idea file and Ryan Dahl's [fork of it](https://gist.github.com/ry/c56dfa7b1b90eeff2d8d0127e45ae3bb) (git history as the log, `README.md` indexes, relative links, compaction), generalizing the wiki conventions and skills of [joshuadavidthomas/saltwind](https://github.com/joshuadavidthomas/saltwind/tree/main/wiki). Written in the style of Matt Pocock's [writing-for-agents](https://github.com/mattpocock/skills/tree/main/skills/productivity/writing-for-agents).
 
 ### reducing-entropy
 

@@ -50,6 +50,13 @@
       "strict": false
     },
     {
+      "name": "llm-wiki",
+      "source": "./",
+      "description": "Set up, ingest into, and lint an LLM-maintained project wiki",
+      "skills": "./llm-wiki",
+      "strict": false
+    },
+    {
       "name": "reducing-entropy",
       "source": "./",
       "description": "Code/design review with a bias toward deletion",
