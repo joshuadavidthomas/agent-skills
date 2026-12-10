@@ -7,7 +7,7 @@ Two related smells: sprinkling `.clone()` wherever the borrow checker complains,
 ```rust
 // WRONG — cloning to avoid borrow conflicts
 fn process(data: &mut Database) {
-    let items = data.get_items().clone(); // clone to release the borrow
+    let items = data.items().clone(); // clone to release the borrow
     for item in &items {
         data.update(item.id, item.value * 2);
     }
@@ -35,7 +35,7 @@ You've traded compile-time borrow checking for runtime borrow checking. A `borro
 // Collect what you need first, then mutate
 fn process(data: &mut Database) {
     let updates: Vec<(Id, i64)> = data
-        .get_items()
+        .items()
         .iter()
         .map(|item| (item.id, item.value * 2))
         .collect();

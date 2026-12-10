@@ -54,19 +54,20 @@ Treat these as strong defaults, not rigid laws: when unsure, choose the approach
 19. **Transform over mutate.** For configuration and construction, prefer consuming `self` chains over `&mut self` setters. Reserve `&mut self` for live objects being operated on. See [references/transform-over-mutate.md](references/transform-over-mutate.md).
 20. **Modules are namespaces, not `impl` blocks.** A unit struct with only associated functions is a Java class in disguise. Use modules for free functions; use traits when method syntax matters. See [references/impl-namespace.md](references/impl-namespace.md).
 21. **Right-size pattern matching.** `matches!()` for boolean checks. `if let` for one variant. `let ... else` for early return. `match` for real alternatives. Exhaustive `match` when adding a variant should break the build. See [references/pattern-matching-tools.md](references/pattern-matching-tools.md).
-22. **Public fields beat trivial getters.** If any value of a field's type is valid, make it `pub`. Do not write `get_x()`/`set_x()` that only forwards. When accessors protect invariants, use Rust naming: `name()`, not `get_name()`. See [references/getter-setter.md](references/getter-setter.md).
+22. **Public fields for passive data; private fields with Rust-named accessors otherwise.** Make fields `pub` only when every combination of field values is valid, callers may freely construct and mutate the struct, and the layout is the contract—never wrap passive data in forwarding `get_x()`/`set_x()` pairs. Keep fields private for single- or cross-field invariants, read-only computed outputs, or hidden storage representation, and expose read accessors as `name()`, not `get_name()`. See [references/getter-setter.md](references/getter-setter.md).
 23. **Visibility is a design tool, not cleanup.** `pub` is a semver promise. Default to private or `pub(crate)`, group modules by domain, and curate the public facade with `pub use`. See [references/visibility-and-modules.md](references/visibility-and-modules.md).
 24. **Crate boundaries must earn their names.** Stay single-crate until you can name the boundary. Cargo features are additive public capability, not an internal architecture switch. See [project-structure.md](project-structure.md).
 
 ## Common Mistakes (Agent Failure Modes)
 
 - **Public newtype fields (`pub struct Email(pub String)`)** → Make the field private; force construction through `parse`/`new` so invariants cannot be bypassed.
+- **Public fields on structs with invariants, computed outputs, or hidden storage** → Keep fields private with Rust-named accessors (`name()`, not `get_name()`); reserve `pub` fields for passive data.
 - **Boolean flags leaking into APIs** → Replace with enums, even when there are only two states today.
 - **`Option<bool>` or nested `Option` state** → Name the states. Stop making callers decode truth tables.
 - **`kind` field plus `Option` payload fields** → Replace with an enum carrying per-variant data; delete the impossible states.
 - **Wildcard matches on your own enums** → List every variant; adding a variant should break the build.
 - **Validation that returns `Result<(), E>` and then forgets the proof** → Parse once at the boundary into a domain type.
-- **`Error(String)` or a crate-wide error blob** → Define structured errors for one unit of fallibility.
+- **`Error(String)`, `Result<T, String>`, `.map_err(|e| e.to_string())`, or a crate-wide error blob** → Define structured error enums scoped to one unit of fallibility and preserve typed sources.
 - **`anyhow::Error` in a public library API** → Use a library error type; reserve `anyhow` for binaries/apps.
 - **Bare `?` in application code** → Add `.context()` so the error says what you were doing.
 - **Taking ownership by default** → Borrow unless you store, return, transform, or transfer ownership.
@@ -119,7 +120,7 @@ Treat these as strong defaults, not rigid laws: when unsure, choose the approach
 | `&mut self` builder setters | Consuming `self` chains | [references/transform-over-mutate.md](references/transform-over-mutate.md) |
 | Unit struct with only associated functions | Module with free functions | [references/impl-namespace.md](references/impl-namespace.md) |
 | One meaningful `match` arm | `if let`, `let ... else`, or `matches!` | [references/pattern-matching-tools.md](references/pattern-matching-tools.md) |
-| Trivial `get_x()` / `set_x()` | Public field or `x()` accessor with invariant | [references/getter-setter.md](references/getter-setter.md) |
+| Trivial `get_x()` / `set_x()` | `pub` fields for passive data; private fields + `x()` otherwise | [references/getter-setter.md](references/getter-setter.md) |
 | Everything `pub` / one giant file | Modules plus curated visibility | [references/visibility-and-modules.md](references/visibility-and-modules.md) |
 | Blocking work or unbounded fan-out in async code | Async waits; CPU blocks elsewhere; bound everything | [async.md](async.md) |
 | Atomic ordering chosen by vibe | Use atomics only with a written proof | [atomics.md](atomics.md) |
