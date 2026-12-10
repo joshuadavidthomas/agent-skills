@@ -25,22 +25,22 @@ src/
 src/
 ├── main.rs
 ├── lib.rs
+├── auth.rs          (re-exports public API)
 ├── auth/
-│   ├── mod.rs         (re-exports public API)
 │   ├── credentials.rs
 │   ├── session.rs
 │   └── middleware.rs
+├── api.rs
 ├── api/
-│   ├── mod.rs
 │   ├── handlers.rs
 │   └── routes.rs
 └── config.rs
 ```
 
-### Use `mod.rs` to control the public API
+### Use module roots to control the public API
 
 ```rust
-// src/auth/mod.rs — the public API surface
+// src/auth.rs — the public API surface for the auth domain
 mod credentials;
 mod session;
 mod middleware;
@@ -50,21 +50,27 @@ pub use session::Session;
 pub use middleware::AuthMiddleware;
 
 // Internal helpers stay private
-use session::validate_token;
+use session::parse_token;
 ```
 
 ### Visibility as deliberate API design
 
 ```rust
-pub struct User {          // Public — part of the API
-    pub name: String,      // Public — consumers can read/write
-    pub(crate) id: UserId, // Crate-visible — internal subsystems can access
-    email: String,         // Private — only this module
+pub struct User {            // Public — part of the API
+    id: UserId,              // Private — invariants and representation stay internal
+    name: DisplayName,
+    email: EmailAddress,
 }
 
-pub fn create_user(name: &str, email: &str) -> User { todo!() }    // Public API
-pub(crate) fn validate_user(user: &User) -> bool { todo!() }        // Internal
-fn hash_email(email: &str) -> String { todo!() }                     // Private helper
+impl User {
+    pub fn name(&self) -> &DisplayName { &self.name }          // Public API
+    pub(crate) fn id(&self) -> UserId { self.id }              // Crate-internal
+    fn email_domain(&self) -> &str { self.email.domain() }     // Module-private
+}
+
+pub fn create_user(name: DisplayName, email: EmailAddress) -> User { todo!() } // Public API
+pub(crate) fn lookup_session(id: UserId) -> Option<Session> { todo!() }        // Internal
+fn hash_email(email: &EmailAddress) -> String { todo!() }                      // Private helper
 ```
 
 ### Re-exports flatten the path
@@ -73,7 +79,7 @@ fn hash_email(email: &str) -> String { todo!() }                     // Private 
 // Without re-export: users write
 use mycrate::auth::credentials::Credentials;
 
-// With re-export in auth/mod.rs:
+// With re-export in src/auth.rs:
 use mycrate::auth::Credentials;
 
 // Top-level convenience re-exports in lib.rs:

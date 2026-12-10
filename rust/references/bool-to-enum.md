@@ -99,6 +99,10 @@ impl From<UserDto> for User {
 
 This is the parse-don't-validate principle applied at the deserialization boundary. See [serde.md](../serde.md) for the full pattern.
 
+## At CLI / Clap Boundaries
+
+CLI flags are another boundary where booleans show up. Either map the flag directly to an enum using `ArgAction::SetTrue` with a `value_parser`, or parse a boundary `bool` on the CLI args struct and convert it immediately into a domain enum. Never work around a boolean flag by storing a `u8` with `ArgAction::Count`—that silently changes CLI semantics by accepting repeated flags (`--json --json`).
+
 ## When Booleans Are Fine
 
 - **Genuinely independent, orthogonal properties.** `is_visible` and `is_enabled` on a UI widget, where all four combinations are valid.

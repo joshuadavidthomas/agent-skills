@@ -67,14 +67,16 @@ pub enum QueryError {
 
 ### Rule 2: Variants carry structured data, not strings
 
-Each variant is a data structure. Callers extract fields for logging, retry logic, or user messages. `Error(String)` forces them to parse your prose.
+Each variant is a data structure. Callers extract fields for logging, retry logic, or user messages. `Error(String)`, single-`String` struct variants (`BatchFailed { details: String }`), and functions returning `Result<T, String>` all force callers to parse your prose.
 
 ```rust
-// WRONG
+// WRONG — bare String tuple, single-String struct variant, or Result<T, String>
 #[error("invalid config: {0}")]
 InvalidConfig(String),
+#[error("batch failed: {details}")]
+BatchFailed { details: String },
 
-// RIGHT
+// RIGHT — structured domain fields
 #[error("config key {key:?} must be a positive integer, got {value:?}")]
 InvalidConfigValue { key: String, value: String },
 ```
@@ -83,12 +85,13 @@ InvalidConfigValue { key: String, value: String },
 
 ### Rule 3: Preserve the error chain with `#[source]`
 
-Every variant wrapping an underlying error must expose it via `source()`. This enables error chain traversal for logging and diagnostics.
+Every variant wrapping an underlying error must expose it via `source()`. This enables error chain traversal for logging and diagnostics. Do not discard or stringify the cause inside `map_err` (`.map_err(|_| ...)`, `.map_err(|err| err.to_string())`, or `format!("...: {err}")`).
 
 ```rust
-// WRONG — chain broken, cause is lost
+// WRONG — chain broken, cause is lost or flattened to text
 #[error("database query failed: {0}")]
 Database(String),  // .source() returns None
+// query().map_err(|err| Error::Database(err.to_string()))
 
 // RIGHT — chain preserved
 #[error("database query failed")]
@@ -186,7 +189,11 @@ pub enum FetchTxError {
     #[error("transaction {0} not found")]
     TxNotFound(Txid),
     #[error("response data is not valid CBOR")]
-    InvalidEncoding { error_message: String },
+    InvalidEncoding {
+        data: Bytes,
+        error_offset: Option<usize>,
+        error_message: String,
+    },
     #[error("public key is malformed")]
     MalformedPublicKey { key_bytes: Vec<u8>, reason: String },
     #[error("signature verification failed for tx {txid}")]
@@ -202,9 +209,9 @@ pub enum FetchTxError {
 
 **Embed, don't wrap:** When multiple dependencies can produce similar failures, flatten them into shared domain variants. A `MalformedPublicKey` variant works whether the underlying crypto library is `ecdsa`, `bls12_381_sign`, or something else. Extract the relevant information (key bytes, reason string) and let the dependency-specific error drop.
 
-**When wrapping is acceptable:**
+**When wrapping or stringifying is acceptable:**
 - `std::io::Error` with sufficient context (operation + paths) — it's universally familiar and carries OS error codes
-- Converting a lower-level error to a string and attaching it to a descriptive variant — but check for sensitive data leaks
+- Deliberately hiding a third-party dependency at a published library boundary by extracting structured fields (and optionally a message) rather than leaking the dependency's error type — treat this as an explicit boundary tradeoff, not a default, and check for sensitive data leaks
 
 For extended examples and academic grounding, see [references/designing-error-types.md](references/designing-error-types.md).
 
@@ -287,8 +294,10 @@ Use `.context("static string")` for fixed messages. Use `.with_context(|| format
 ```rust
 use anyhow::{bail, ensure, Result};
 
-fn validate_port(port: u16) -> Result<()> {
-    ensure!(port != 0, "port must be non-zero");
+fn send_batch(items: &[Item], limit: usize) -> Result<()> {
+    ensure!(!items.is_empty(), "batch must not be empty");
+    ensure!(items.len() <= limit, "batch exceeds limit of {limit}");
+    // ...
     Ok(())
 }
 
