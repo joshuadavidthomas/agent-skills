@@ -1,6 +1,7 @@
 ---
 name: researching-codebases
-description: Use when answering complex questions about a codebase that require exploring multiple areas or understanding how components connect - coordinates parallel sub-agents to locate, analyze, and synthesize findings
+description: Coordinate installed locator, analyzer, and pattern-finder subagents for multi-file codebase research and manage notes in .research/.
+disable-model-invocation: true
 ---
 
 # Researching Codebases

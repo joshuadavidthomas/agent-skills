@@ -1,6 +1,7 @@
 ---
 name: writing-cli-skills
-description: Use when authoring an agent skill that wraps a command-line tool — covers hands-on tool exploration, required vs. recommended sections, installation/usage structure, trigger-rich descriptions, task-grouped commands, progressive disclosure, and a pre-publish checklist. Triggers for CLI / command-line / terminal / shell-command tools and binary wrappers; for review, run the Checklist section.
+description: Author or review an agent skill wrapping a CLI binary with hands-on verification and task-grouped usage.
+disable-model-invocation: true
 ---
 
 # Writing CLI Skills

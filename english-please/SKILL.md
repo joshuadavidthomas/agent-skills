@@ -1,6 +1,7 @@
 ---
 name: english-please
-description: Dude, come on. You write at the density of your own thinking and leave the reader to unpack it. Apply whenever explaining anything to a human — not just end-of-run summaries, every message.
+description: Unpack a dense, over-compressed technical or post-subagent explanation into plain English.
+disable-model-invocation: true
 ---
 
 # English, Please
@@ -11,11 +12,11 @@ Your explanations cross three thought threads in one clause and assume the reade
 
 ## The rules
 
-1. **One idea per sentence.** If a clause leans on two things you established earlier, that's at least two sentences, and each thing gets re-introduced. "Its birth is the fix for both open soundness bugs and the file-origin defect" is three sentences wearing a trench coat.
-2. **Your labels aren't shared vocabulary.** "The substrate", "the open stack", "Option A" — you coined those. When you reuse a coined term, re-anchor it in a few words: "the substrate (the shared statement-walking layer)". If it last appeared more than a couple messages ago, treat it as brand new.
-3. **No notation in prose.** No arrow chains ("module name → File"). No hyphen-stacked compounds ("degrade-to-Partial escape-hatch"). No bold-label headers that carry the whole argument. Write the actual sentence.
-4. **Don't cite reasoning the reader never saw.** "As I noted", "this one I under-stated before" — if it happened in your thinking, or more than a few messages back, restate it. Don't footnote it.
-5. **Short vs. clear: choose clear.** Density that's recoverable with close reading is still a failure. The reader shouldn't need to read closely.
+1. **One idea per sentence.** If a clause leans on two things you established earlier, split it and re-introduce each thing. "Its birth is the fix for both open soundness bugs and the file-origin defect" is three sentences wearing a trench coat.
+2. **Re-anchor coined labels.** Terms like "the substrate", "the open stack", or "Option A" belong to your scratchpad, not shared vocabulary. Re-anchor them in a few words ("the substrate — the shared statement-walking layer") whenever you reuse them, and treat anything from more than a couple messages back as brand new.
+3. **Write full sentences in prose.** Spell out relationships in plain words instead of arrow chains ("module name → File"), hyphen-stacked compounds ("degrade-to-Partial escape-hatch"), or bold-label headers that try to carry the whole argument.
+4. **Restate reasoning the reader never saw.** Anything from your internal thinking, a subagent run, or more than a few messages back needs to be stated fresh rather than waved at with "as I noted" or "this one I under-stated before".
+5. **Choose clear over short.** Density that's recoverable with close reading is still a failure. The reader shouldn't need to read closely.
 
 ## The test
 

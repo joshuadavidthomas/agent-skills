@@ -1,14 +1,10 @@
 ---
 name: rust
 description: >
-  Mental-model reset for Rust. Use when writing or reviewing Rust code to shift
-  from "it compiles" to "thinks in Rust." Triggers on Rust code review,
-  "is this idiomatic", borrow-checker errors, API design, domain modeling,
-  ownership, lifetimes, errors, traits, async/Tokio, unsafe, serde, FFI, tests,
-  performance, Cargo structure, .rs files, Cargo.toml, rustc diagnostics, clippy
-  findings, Result/Option, thiserror vs anyhow, newtype, typestate, enum vs
-  trait, dyn Trait, Send/Sync, Pin, Miri, PyO3, napi-rs, cxx, UniFFI,
-  wasm-bindgen, serde attributes, or feature unification.
+  Idiomatic Rust mental-model reset — move invariants into types and ownership.
+  Use when writing, designing, or reviewing Rust (.rs, Cargo.toml), fixing
+  borrow-checker or clippy findings, or working across Rust APIs, errors,
+  traits, async/Tokio, atomics, unsafe, macros, serde, FFI, or workspaces.
 ---
 
 # Thinking in Rust

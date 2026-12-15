@@ -1,6 +1,6 @@
 ---
 name: html-artifacts
-description: Use when the user asks to create, generate, visualize, or turn material into a standalone HTML artifact, self-contained or single-file .html report, interactive explainer, interactive illustration or visualization, visual walkthrough or handoff, or HTML presentation or slide deck. Handles source-grounded codebase and architecture, feature, PR or diff, implementation recap, incident timeline, option comparison, causal, and data-report explanations. Not for prose-only analysis or reviews, production web apps or dashboards, websites, HTML email, or ordinary frontend/UI implementation.
+description: Generate a self-contained, offline .html visual document, interactive explainer, or slide deck grounded in source evidence. Use for codebase/PR walkthroughs, architecture maps, implementation recaps, incident timelines, option comparisons, causal models, or data reports where visual structure beats prose.
 ---
 
 # HTML Artifacts

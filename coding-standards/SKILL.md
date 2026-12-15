@@ -1,6 +1,6 @@
 ---
 name: coding-standards
-description: Use when reviewing code quality, asking whether a refactor or design is good, looking for code smells, or evaluating architecture tradeoffs. Identifies shallow interfaces, invalid state models, unclear boundaries, hidden effects, weak failure contracts, over-mocking, over-abstraction, compatibility glue, and clean-looking code that preserves bad models.
+description: Use when reviewing code quality, judging a refactor or architecture tradeoff, or spotting design smells — shallow wrappers, invalid states, leaked boundary shapes, hidden effects, weak error contracts, or mock theater.
 ---
 
 # Coding Standards

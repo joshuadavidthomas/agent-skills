@@ -1,15 +1,12 @@
 ---
 name: salsa
 description: >
-  Mental-model reset for Salsa, the incremental computation framework for Rust.
-  Use when building or reviewing Salsa databases, tracked functions, input/
-  tracked/interned structs, query pipelines, accumulators, cancellation,
-  durability, LSP integration, memory management, cycles, or production Salsa
-  architecture. Triggers on #[salsa::db], #[salsa::input], #[salsa::tracked],
-  #[salsa::interned], #[salsa::accumulator], salsa::Storage, memoization,
-  revisions, backdating, red-green algorithm, WillExecute,
-  DidValidateMemoizedValue, Cancelled, returns(ref), no_eq, lru, cycle_fn,
-  cycle_result, durability, or salsa::Event.
+  Salsa incremental computation architecture for Rust. Use when designing,
+  implementing, or reviewing Salsa databases, tracked functions,
+  input/tracked/interned structs, accumulators, cycles, durability, LRU/memory
+  bounds, cancellation, LSP integration, or incrementality tests
+  (#[salsa::db], #[salsa::input], #[salsa::tracked], #[salsa::interned],
+  #[salsa::accumulator], salsa::Storage).
 ---
 
 # Salsa: Incremental Computation for Rust

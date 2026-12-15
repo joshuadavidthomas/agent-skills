@@ -1,6 +1,7 @@
 ---
 name: improving-prompts
-description: Use when optimizing CLAUDE.md, AGENTS.md, custom commands, or skill files — diagnose the concrete failure first, then apply current documented Anthropic best practices (explicit instructions, context/motivation, examples, output and verbosity control, thinking/effort, CLAUDE.md size and skill-description rules) instead of inventing improvements. Triggers when a prompt isn't followed, a skill won't activate, CLAUDE.md is too long or ignored, or migrating prompts to current Claude models.
+description: Diagnose failing behavior and tighten CLAUDE.md, AGENTS.md, system prompts, or custom commands using documented Anthropic guidance.
+disable-model-invocation: true
 ---
 
 # Improving Prompts

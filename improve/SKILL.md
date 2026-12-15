@@ -1,6 +1,6 @@
 ---
 name: improve
-description: Survey a codebase as a senior advisor and turn the highest-value findings into implementation plans for other agents to execute — strictly read-only on source code, never implements anything itself. Use when asked to audit a codebase, find improvement opportunities (bugs, security, performance, test coverage, tech debt, architecture, migrations, DX), suggest features or roadmap direction, or generate handoff plans for another agent to implement.
+description: Read-only senior-advisor codebase audit that vets high-leverage findings and hands selected items to writing-plans. Use when auditing a repo or branch for bugs, performance, tests, tech debt, architecture, migrations, or DX (defer deep security audits to security-audit).
 ---
 
 # Improve
