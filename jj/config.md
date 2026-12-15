@@ -4,8 +4,7 @@ Configuration reference for jj. Covers config file locations, precedence, agent-
 
 **Target version: jj 0.36+**
 
-For the full configuration reference, see:
-- [references/config-reference.md](references/config-reference.md) — Complete configuration reference (~2100 lines)
+For live configuration keys and defaults in the installed jj version, run `jj config list` or `jj help config`.
 
 **Authority:** jj official docs (config.md).
 

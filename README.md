@@ -111,26 +111,9 @@ Language-agnostic coding standards for design-level code review and implementati
 
 Convert Docker Compose files to Coolify templates for both raw-compose and repository deployment modes. Covers Coolify magic variables (`SERVICE_URL_*`, `SERVICE_PASSWORD_*`), health checks, and common conversion/troubleshooting patterns.
 
-### [crafting-effective-readmes](./crafting-effective-readmes/)
-
-Guides you through writing READMEs matched to your audience and project type. Different audiences need different information—a contributor to an OSS project needs different context than future-you opening a config folder.
-
-Uses a structured process to identify task type (creating, adding, updating, or reviewing) and ask relevant questions before drafting.
-
-Includes:
-
-- Templates for open source, personal, internal, and config projects
-- Section checklist showing which sections matter for each project type
-- Style guide covering common mistakes
-- Reference materials: Standard README spec (with examples), "Art of README", and Make a README guide
-
-### [diataxis](./diataxis/)
-
-Apply the Diátaxis framework for documentation structure and writing. Helps classify and produce tutorials, how-to guides, reference, and explanation docs.
-
 ### [english-please](./english-please/)
 
-Quick corrective for over-compressed explanations: one idea per sentence, re-anchor coined terms, no notation in prose, restate reasoning the reader never saw. The fast call to distill after a long run; [writing](./writing/) is the full doctrine.
+User-invoked (`/english-please`) corrective for unpacking dense, over-compressed explanations after a long or multi-subagent run: one idea per sentence, re-anchor coined terms, plain sentences over notation, restate reasoning the reader never saw. [writing-for-humans](./writing-for-humans/) is the full human-prose doctrine.
 
 ### [frontend-design-principles](./frontend-design-principles/)
 
@@ -192,9 +175,7 @@ Supports effort levels (`quick`/`standard`/`deep`), single-category focus, branc
 
 ### [improving-prompts](./improving-prompts/)
 
-Apply Anthropic's documented Claude 4.5 best practices to CLAUDE.md, AGENTS.md, custom commands, and skill files. Uses actual guidance from Anthropic instead of inventing improvements.
-
-The key constraint: don't change anything until you understand what specific behavior is failing. Provides a quick reference table mapping common issues to fixes, plus defensive tables of rationalizations and red flags to prevent agents from bypassing the requirement for concrete issues.
+Apply documented Anthropic best practices to `CLAUDE.md`, `AGENTS.md`, and custom prompts. Diagnoses a concrete failing behavior before proposing edits.
 
 ### [reducing-entropy](./reducing-entropy/)
 
@@ -232,7 +213,15 @@ SvelteKit routing, layouts, data loading, actions, authentication patterns, form
 
 ### [writing](./writing/)
 
-General prose doctrine for anything a human will read, built on Orwell's "Politics and the English Language": let the meaning choose the word, never reach for the ready-made phrase. Ten rules merging Orwell and Strunk, both reader-side questions (what they know, what they came for), tone-to-stakes discipline, and a catalog of AI writing tropes with examples and fixes. Includes the full Orwell essay as a reference and a distilled snippet for pasting into AGENTS.md/CLAUDE.md.
+Decides who a piece of writing is for, then routes to the skill for that reader: [writing-for-humans](./writing-for-humans/) for prose, [writing-documentation](./writing-documentation/) for READMEs and `docs/`, [writing-error-messages](./writing-error-messages/) for error copy, Matt Pocock's `writing-for-agents` for `AGENTS.md` and `SKILL.md`, and [llm-wiki](./llm-wiki/) for `wiki/`. Includes four rules that hold for people and agents alike.
+
+### [writing-documentation](./writing-documentation/)
+
+Project documentation: `README.md` files and `docs/` trees. READMEs are treated as people-only orientation, checked against the repo, with templates for open source, personal, internal, and config projects. `docs/` is organized with the Diátaxis framework (tutorials, how-to guides, reference, explanation).
+
+### [writing-for-humans](./writing-for-humans/)
+
+Prose rules for anything a person reads, the human-facing counterpart to Matt Pocock's `writing-for-agents`. Built on Orwell's "Politics and the English Language" and Strunk's *Elements of Style*, with nine rules, a swap-test edit pass, and an AI writing trope catalog.
 
 ### [writing-error-messages](./writing-error-messages/)
 
@@ -254,17 +243,15 @@ Includes templates for individual plans, the effort-level index (status table, d
 
 This collection includes and adapts work from several sources.
 
-### crafting-effective-readmes
+### writing-documentation
 
-Reference materials include:
+README guidance draws on:
 
 - [Art of README](https://github.com/hackergrrl/art-of-readme) by Kira (CC BY 2.0)
 - [Standard README](https://github.com/RichardLitt/standard-readme) by Richard Littauer (MIT)
 - [Make a README](https://github.com/dguo/make-a-readme) by Danny Guo (MIT)
 
-### diataxis
-
-Reference content derived from the [Diátaxis documentation framework](https://diataxis.fr/) ([repo](https://github.com/evildmp/diataxis-documentation-framework)) by [Daniele Procida](https://vurt.eu) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+Diátaxis reference content is derived from the [Diátaxis documentation framework](https://diataxis.fr/) ([repo](https://github.com/evildmp/diataxis-documentation-framework)) by [Daniele Procida](https://vurt.eu) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
 ### frontend-design-principles
 
@@ -378,9 +365,9 @@ Reference and guidance adapted from:
 - [Modern SvelteKit Tutorial](https://github.com/stolinski/Modern-Svelte-Kit-Tutorial) by Scott Tolinski
 - [Svelte Stores Streams Effect](https://github.com/bmdavis419/Svelte-Stores-Streams-Effect) by Ben Davis ([video](https://www.youtube.com/watch?v=kMBDsyozllk))
 
-### writing
+### writing-for-humans
 
-Built on George Orwell's ["Politics and the English Language"](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/) (1946), included in full as a reference. Strunk's composition rules are distilled from the public-domain 1918 *Elements of Style* ([Project Gutenberg](https://www.gutenberg.org/files/37134/37134-h/37134-h.htm), via [obra/the-elements-of-style](https://github.com/obra/the-elements-of-style)). The trope catalog is adapted and merged from the ai-writing-tropes skill in [Xe/site](https://github.com/Xe/site) (zlib, Christine Dodrill; content from [tropes.fyi](https://tropes.fyi)) and Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+Built on George Orwell's ["Politics and the English Language"](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/) (1946) and Strunk's public-domain 1918 *Elements of Style* ([Project Gutenberg](https://www.gutenberg.org/files/37134/37134-h/37134-h.htm), via [obra/the-elements-of-style](https://github.com/obra/the-elements-of-style)). The trope catalog is adapted and merged from the `ai-writing-tropes` skill in [Xe/site](https://github.com/Xe/site) (zlib, Christine Dodrill; content from [tropes.fyi](https://tropes.fyi)) and Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
 ### writing-error-messages
 
