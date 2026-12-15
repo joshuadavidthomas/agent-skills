@@ -102,11 +102,27 @@ def main():
         if raw_file not in from_sources:
             findings.append(f"{raw_file.relative_to(wiki)}: no sources/ page links to it")
 
+    root_targets = {
+        (wiki / unquote(t.partition("#")[0])).resolve()
+        for _, t in links(wiki / "README.md")
+    }
+
+    missing_area_indexes = set()
+    checked_areas = set()
     for page in pages:
         if page.name == "README.md" or page.parent == sources or page.parent == wiki:
             continue
         index = page.parent / "README.md"
-        if index.is_file() and not any(
+        if not index.is_file():
+            if page.parent not in missing_area_indexes:
+                missing_area_indexes.add(page.parent)
+                findings.append(f"{page.parent.relative_to(wiki)}: missing README.md")
+            continue
+        if page.parent not in checked_areas:
+            checked_areas.add(page.parent)
+            if index not in root_targets and page.parent not in root_targets:
+                findings.append(f"{index.relative_to(wiki)}: missing from README.md")
+        if not any(
             (index.parent / unquote(t.partition("#")[0])).resolve() == page
             for _, t in links(index)
         ):
@@ -114,10 +130,7 @@ def main():
 
     for page in pages:
         if page.parent == wiki and page.name not in ("README.md", "AGENTS.md"):
-            if not any(
-                (wiki / unquote(t.partition("#")[0])).resolve() == page
-                for _, t in links(wiki / "README.md")
-            ):
+            if page not in root_targets:
                 findings.append(f"{page.relative_to(wiki)}: missing from README.md")
 
     print("\n".join(findings) if findings else "clean")

@@ -13,7 +13,9 @@ pub const DEFAULT_PARSE_LRU_CAP: u16 = 128;
 pub const DEFAULT_BORROWCK_LRU_CAP: u16 = 2024;
 ```
 
-### Tiered LRU Across the Pipeline
+### Tiered LRU Across the Pipeline `[Legacy API]`
+
+> Note: These snippets show rust-analyzer's legacy Salsa query-trait syntax (`#[salsa::invoke]`, `#[salsa::lru(N)]`). In modern Salsa 2022+, configure LRU directly on tracked functions with `#[salsa::tracked(lru = 128)]`.
 
 ```rust
 // Parse: 128 entries

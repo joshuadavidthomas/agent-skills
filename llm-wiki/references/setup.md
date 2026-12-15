@@ -20,7 +20,7 @@ Creates `wiki/` (or the directory the owner names) inside the project's git repo
 
    Leave `templates/sources/source-page.md` behind; ingest uses it.
 
-   Rewrite every inbound link to any doc you moved. Done when `grep -rnE '<[A-Za-z][^>]*>' wiki/` finds no unfilled `<placeholder>` and `python3 <skill>/scripts/lint.py wiki` prints `clean`.
+   Rewrite every inbound link to any doc you moved. Done when `grep -rnE '<[A-Za-z][^>]*>' wiki/AGENTS.md wiki/README.md wiki/sources/README.md wiki/open-questions.md` finds no unfilled `<placeholder>` (ignoring any intentional URLs/HTML) and `python3 <skill>/scripts/lint.py wiki` prints `clean`.
 
 3. **Point the root agent file at the wiki.** The wiki's own `AGENTS.md` loads only when an agent works inside `wiki/`, but the rule that as-built pages change with the code must fire during ordinary code changes. Add lines like these to the root `AGENTS.md` (or `CLAUDE.md`), replacing these example paths with the real pages:
 

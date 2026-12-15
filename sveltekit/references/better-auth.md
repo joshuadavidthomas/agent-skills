@@ -90,12 +90,13 @@ export const { signIn, signOut, useSession } = authClient;
   import { signIn } from '$lib/auth-client';
   import { goto } from '$app/navigation';
 
-  let email = '';
-  let password = '';
-  let error = '';
-  let loading = false;
+  let email = $state('');
+  let password = $state('');
+  let error = $state('');
+  let loading = $state(false);
 
-  async function handleSubmit() {
+  async function handleSubmit(e: SubmitEvent) {
+    e.preventDefault();
     error = '';
     loading = true;
     const result = await signIn.email({ email, password });
@@ -109,7 +110,7 @@ export const { signIn, signOut, useSession } = authClient;
   }
 </script>
 
-<form on:submit|preventDefault={handleSubmit}>
+<form onsubmit={handleSubmit}>
   {#if error}<div class="error">{error}</div>{/if}
   <input type="email" bind:value={email} required placeholder="Email" />
   <input type="password" bind:value={password} required placeholder="Password" />

@@ -6,7 +6,7 @@ Saves a source verbatim in `raw/`, writes its page in `sources/`, and files what
 
 1. **Read before writing.** Read the whole source, then `wiki/README.md`, the `README.md` of every area the source touches, and `wiki/open-questions.md`. Done when you can list every existing page the source bears on.
 
-2. **Check in with the owner.** Tell them the main takeaways and every contradiction with existing pages. If it's unclear what to emphasize or whether they want a page of its own, ask and wait; otherwise go on. Done when the owner has the takeaways and either answered or had nothing to decide.
+2. **Check in with the owner.** Tell them the main takeaways and every contradiction with existing pages. Stop and wait for the owner's answer before writing if the source contradicts an existing owner decision, leaves unclear whether to create a new page or area, or leaves emphasis ambiguous; proceed directly only when none of those apply. Done when the owner has the takeaways and every ambiguity or contradiction has an answer.
 
 3. **Save the raw source.** Name it `wiki/raw/YYYY-MM-DD-<slug>.md`, dated by when the source was made, not when it was ingested. Save the text verbatim. Download every image it references into `wiki/raw/assets/YYYY-MM-DD-<slug>-<name>.<ext>` and rewrite the links to the local copies; that's the only edit raw files ever get. Three cases differ:
    - **Non-text source** (image, recording): put the file in `raw/assets/` and write a short `.md` in `raw/` that links it, with a transcript or plain description.

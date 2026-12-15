@@ -1,324 +1,101 @@
-# Serialization: What Can/Can't Be Returned
+# Serialization: What Can/Can't Cross the Server → Client Boundary
 
 ## The Rule
 
-**Server load functions and form actions must return JSON-serializable
-data.**
+Server `load` functions (`+page.server.ts`, `+layout.server.ts`) and form actions serialize data from server → client with **`devalue`**, not `JSON.stringify`.
 
-Data travels from server → client as JSON. Non-JSON types break.
+- **`devalue` supports:** primitives (`string`, `number`, `boolean`, `null`, `undefined`, `BigInt`, `NaN`, `Infinity`, `-0`), plain objects and arrays (including cyclical/repeated references), `Date`, `RegExp`, `Map`, `Set`, `URL`, `URLSearchParams`, and typed arrays.
+- **`+server.ts` endpoints returning `json(...)` use standard `JSON.stringify`:** only JSON primitives, arrays, and plain objects survive (`Date` becomes an ISO string, `undefined` keys drop, `BigInt` throws, `Map`/`Set`/`RegExp` become `{}`).
+- **Never serializable across `load` / actions / endpoints:** class instances with methods or custom prototypes (unless registered with a SvelteKit `transport` hook), functions, closures, symbols, DB handles, and ORM model proxies.
 
-Remote functions use a different transport and can support some richer values such as `Date`, `Map`, `Set`, `RegExp`, and typed arrays. Do not copy serialization assumptions between `load`/actions and remote functions without checking the boundary. See [remote-functions.md](remote-functions.md).
+Remote functions (`command()`, `query()`, `form()`) also serialize via `devalue` (plus custom `transport` hooks where configured). See [remote-functions.md](remote-functions.md).
 
-## ✅ Serializable (Safe)
+## What Works vs. What Breaks (`load` & Form Actions)
 
-| Type         | Example                   | Notes                             |
-| ------------ | ------------------------- | --------------------------------- |
-| String       | `"hello"`                 | ✅                                |
-| Number       | `42`, `3.14`              | ✅                                |
-| Boolean      | `true`, `false`           | ✅                                |
-| null         | `null`                    | ✅                                |
-| Array        | `[1, 2, 3]`               | ✅                                |
-| Plain Object | `{ name: 'Alice' }`       | ✅                                |
-| Nested       | `{ user: { posts: [] } }` | ✅ If all values are serializable |
-
-## ❌ NOT Serializable (Breaks)
-
-| Type           | Example        | Why                        | Fix                                          |
-| -------------- | -------------- | -------------------------- | -------------------------------------------- |
-| Date           | `new Date()`   | Becomes string             | Use `.toISOString()`                         |
-| undefined      | `undefined`    | Removed from JSON          | Use `null`                                   |
-| Function       | `() => {}`     | Can't serialize            | Remove or convert to data                    |
-| Class instance | `new User()`   | Only serializes properties | Convert to plain object                      |
-| Map            | `new Map()`    | Becomes `{}`               | Convert to object: `Object.fromEntries(map)` |
-| Set            | `new Set()`    | Becomes `{}`               | Convert to array: `Array.from(set)`          |
-| BigInt         | `123n`         | Error                      | Convert to string                            |
-| Symbol         | `Symbol('id')` | Removed                    | Don't use                                    |
-| RegExp         | `/test/`       | Becomes `{}`               | Convert to string                            |
-| Error          | `new Error()`  | Loses stack                | Extract message/code                         |
+| Type | `load` / Actions (`devalue`) | `+server.ts` `json()` | Fix when unsupported |
+| --- | --- | --- | --- |
+| String, number, boolean, `null`, arrays, plain objects | Supported | Supported | — |
+| `Date`, `Map`, `Set`, `RegExp`, `BigInt`, `undefined`, `URL` | Supported | Breaks / converts | For `json()` endpoints: `.toISOString()`, `Object.fromEntries()`, `Array.from()`, `String()`, `null` |
+| Class instance (custom prototype / methods) | Breaks | Breaks | Convert to plain object, or register a `transport` hook in `src/hooks.ts` |
+| Function / closure | Breaks | Breaks | Remove or pass plain data |
+| Symbol | Breaks | Dropped | Use string keys |
+| DB client / ORM proxy / request handle | Breaks | Breaks | Extract plain DTO fields on the server |
+| `Error` instance | Loses custom fields / unsafe to leak | Becomes `{}` | Return structured error code + message via `fail()` or `error()` |
 
 ## Examples
 
-### ❌ Wrong: Returning Date
+### Class Instances & ORM Proxies
 
 ```typescript
-// +page.server.ts - WRONG
-export const load = async () => {
-	return {
-		createdAt: new Date(), // Serializes as string, not Date object
-	};
-};
-```
-
-```svelte
-<!-- +page.svelte -->
-<script>
-	let { data } = $props();
-	console.log(data.createdAt); // String, not Date
-	console.log(data.createdAt.getTime()); // ERROR - not a Date
-</script>
-```
-
-### ✅ Right: Convert Date to ISO String
-
-```typescript
-// +page.server.ts - RIGHT
-export const load = async () => {
-	const user = await db.users.findFirst();
-
-	return {
-		user: {
-			id: user.id,
-			name: user.name,
-			createdAt: user.createdAt.toISOString(), // Convert to string
-		},
-	};
-};
-```
-
-```svelte
-<!-- +page.svelte -->
-<script>
-	let { data } = $props();
-	const createdAt = new Date(data.user.createdAt); // Parse back to Date
-</script>
-```
-
-### ❌ Wrong: Returning Class Instance
-
-```typescript
-// +page.server.ts - WRONG
+// +page.server.ts — WRONG: class methods and custom prototypes fail devalue
 class User {
-	constructor(
-		public id: number,
-		public name: string,
-	) {}
-
+	constructor(public id: number, public name: string) {}
 	getDisplayName() {
 		return `User: ${this.name}`;
 	}
 }
 
-export const load = async () => {
-	const user = new User(1, 'Alice');
-	return { user }; // Methods are lost during serialization
-};
+export const load = async () => ({ user: new User(1, 'Alice') });
 ```
-
-```svelte
-<script>
-	let { data } = $props();
-	console.log(data.user.getDisplayName()); // ERROR - method doesn't exist
-</script>
-```
-
-### ✅ Right: Return Plain Object
 
 ```typescript
-// +page.server.ts - RIGHT
+// +page.server.ts — RIGHT: return plain objects (Date fields work directly under devalue)
 export const load = async () => {
-	const user = await db.users.findFirst();
-
+	const row = await db.query.users.findFirst();
 	return {
-		user: {
-			id: user.id,
-			name: user.name,
-			email: user.email,
-			// Only plain data, no methods
-		},
+		user: row
+			? { id: row.id, name: row.name, createdAt: row.createdAt }
+			: null,
 	};
 };
 ```
 
-### ❌ Wrong: undefined Values
+### Custom Types via `transport` Hook
+
+If you genuinely need a custom class (e.g., a domain value object) to cross `load` / actions intact, register an encoder/decoder in `src/hooks.ts`:
 
 ```typescript
-// +page.server.ts - WRONG
-export const load = async () => {
-	return {
-		name: 'Alice',
-		email: undefined, // Removed during JSON.stringify
-	};
+// src/hooks.ts
+import type { Transport } from '@sveltejs/kit';
+import { Money } from '$lib/money';
+
+export const transport: Transport = {
+	Money: {
+		encode: (value) => value instanceof Money && [value.cents, value.currency],
+		decode: ([cents, currency]) => new Money(cents, currency),
+	},
 };
 ```
 
-```svelte
-<script>
-	let { data } = $props();
-	console.log('email' in data); // false - key is missing!
-</script>
-```
+### `+server.ts` `json()` Endpoints
 
-### ✅ Right: Use null
+Unlike `load` and form actions, `json()` calls `JSON.stringify`:
 
 ```typescript
-// +page.server.ts - RIGHT
-export const load = async () => {
-	return {
-		name: 'Alice',
-		email: null, // Preserved
-	};
-};
-```
+// +server.ts
+import { json } from '@sveltejs/kit';
 
-### ❌ Wrong: Map/Set
-
-```typescript
-// +page.server.ts - WRONG
-export const load = async () => {
-	const tags = new Set(['svelte', 'typescript']);
-	const metadata = new Map([['version', '1.0']]);
-
-	return {
-		tags, // Becomes {}
-		metadata, // Becomes {}
-	};
-};
-```
-
-### ✅ Right: Convert to Array/Object
-
-```typescript
-// +page.server.ts - RIGHT
-export const load = async () => {
-	const tags = new Set(['svelte', 'typescript']);
-	const metadata = new Map([['version', '1.0']]);
-
-	return {
-		tags: Array.from(tags), // ['svelte', 'typescript']
-		metadata: Object.fromEntries(metadata), // { version: '1.0' }
-	};
-};
-```
-
-## ORM Returns (Drizzle, Prisma)
-
-Most ORMs return plain objects with Date fields:
-
-```typescript
-// +page.server.ts
-export const load = async () => {
-	const user = await db.query.users.findFirst();
-	// user = { id: 1, name: 'Alice', createdAt: Date }
-
-	return {
-		user: {
-			...user,
-			createdAt: user.createdAt.toISOString(), // Convert Date
-		},
-	};
-};
-```
-
-Or use a helper:
-
-```typescript
-function serialize<T extends Record<string, any>>(obj: T): T {
-	return JSON.parse(JSON.stringify(obj)); // Forces serialization
-}
-
-export const load = async () => {
-	const user = await db.query.users.findFirst();
-	return { user: serialize(user) };
-};
-```
-
-## BigInt
-
-```typescript
-// +page.server.ts - WRONG
-export const load = async () => {
-	return {
-		userId: 123456789012345678901234567890n, // ERROR - can't serialize
-	};
-};
-
-// +page.server.ts - RIGHT
-export const load = async () => {
-	return {
-		userId: '123456789012345678901234567890', // String
-	};
+export const GET = async () => {
+	const row = await db.query.users.findFirst();
+	return json({
+		id: String(row.bigIntId),
+		createdAt: row.createdAt.toISOString(),
+		tags: Array.from(row.tagSet),
+	});
 };
 ```
 
 ## Detecting Serialization Issues
 
-SvelteKit will throw an error if you try to return non-serializable
-data:
+SvelteKit throws when `load` or an action returns a non-serializable value:
 
 ```
 Error: Data returned from `load` while rendering / is not serializable:
   - Cannot stringify arbitrary non-POJOs
 ```
 
-## Testing Serialization
-
-```typescript
-const data = { user: new User() };
-
-try {
-	JSON.parse(JSON.stringify(data));
-	console.log('✅ Serializable');
-} catch (e) {
-	console.log('❌ Not serializable');
-}
-```
-
-## TypeScript Help
-
-Use `satisfies` to catch issues at compile time:
-
-```typescript
-import type { PageServerLoad } from './$types';
-
-export const load = (async () => {
-	return {
-		user: {
-			id: 1,
-			name: 'Alice',
-			createdAt: new Date(), // TypeScript allows this, but it's problematic
-		},
-	};
-}) satisfies PageServerLoad;
-```
-
-Better: Create a type that only allows primitives:
-
-```typescript
-type Serializable =
-	| string
-	| number
-	| boolean
-	| null
-	| { [key: string]: Serializable }
-	| Serializable[];
-
-export const load: PageServerLoad = async () => {
-	const data: Serializable = {
-		user: {
-			id: 1,
-			name: 'Alice',
-			createdAt: new Date().toISOString(), // Must be string
-		},
-	};
-
-	return data;
-};
-```
-
-## Quick Checklist
-
-Before returning from server load or form action:
-
-1. ✅ All values are string, number, boolean, null, array, or plain
-   object?
-2. ✅ No Date objects? (convert to `.toISOString()`)
-3. ✅ No undefined? (use null)
-4. ✅ No class instances? (convert to plain objects)
-5. ✅ No Map/Set? (convert to object/array)
-6. ✅ No functions?
-7. ✅ No BigInt? (convert to string)
-
 ## Official References
 
 - [SvelteKit docs: Loading data](https://svelte.dev/docs/kit/load)
 - [SvelteKit docs: Form actions](https://svelte.dev/docs/kit/form-actions)
+- [SvelteKit docs: Hooks (`transport`)](https://svelte.dev/docs/kit/hooks#Universal-hooks-transport)

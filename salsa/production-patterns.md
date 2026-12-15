@@ -25,8 +25,7 @@ As the project grows to hundreds of files, memory usage and the "keystroke lag" 
 - **Patterns:**
     - **LRU Caching:** Bounding memory by evicting old ASTs/results (`lru=128`).
     - **Durability Tuning:** Marking stable data (stdlib, config) as `HIGH` durability to skip revalidation.
-    - **`no_eq` for Whitespace Resilience:** Preventing a single blank line from invalidating the entire downstream query graph.
-    - **Position-Independent IR:** Moving away from byte-offsets in intermediate stages to maximize reuse.
+    - **Position-Independent IR & Backdating:** Moving away from byte-offsets in intermediate stages so equality checks backdate unchanged subtrees (preventing a single blank line from invalidating the entire downstream query graph). Reserve `no_eq` strictly for types that cannot implement `Eq` or where equality checks are more expensive than recomputing downstream queries (since `no_eq` *disables* backdating).
 - **References:**
     - **rust-analyzer**: The gold standard for LRU tuning and developer-facing performance.
 
@@ -54,13 +53,13 @@ At the scale of millions of lines of code or thousands of recursive types, even 
 | **Entities** | Tracked Structs | Tracked Structs | Interned IDs (Lean) |
 | **Memory** | Unbounded | LRU Eviction | Side-Tables + LRU |
 | **Identity** | Salsa-owned discovery | Salsa-owned discovery | External Side-Tables (`DashMap`) |
-| **Stability** | Default revisions | Backdating (`no_eq`) | "Immortal" Revisions (`usize::MAX`) |
+| **Stability** | Default revisions | Position-independent IR + backdating | "Immortal" Revisions (`usize::MAX`) |
 | **Concurrency** | Single-threaded | Single-threaded | Parallel Warm-ups (`Rayon`) |
 
 ## How to Manage the Graduation
 
 1.  **Don't over-engineer early.** Start at Level 1. Accumulators and tracked structs are easier to debug and write.
-2.  **Monitor the "keystroke cascade."** If adding a space at the top of a file makes the whole LSP lag, move to Level 2 (`no_eq` or position-independent IR).
+2.  **Monitor the "keystroke cascade."** If adding a space at the top of a file makes the whole LSP lag, move to Level 2 (position-independent IR with `Eq` so Salsa backdates unchanged subtrees).
 3.  **Watch the heap.** If memory usage grows linearly with every file opened, implement LRU limits.
 4.  **Refactor identity last.** Moving from tracked structs to interned IDs is a major refactor. Only do it if profiling shows the Salsa overhead itself is a bottleneck.
 

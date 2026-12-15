@@ -1,6 +1,6 @@
 ---
 name: llm-wiki
-description: "Project wiki that agents maintain: verbatim sources in raw/, one page per source in sources/, and topic pages that keep the owner's decisions apart from proposals. Use to set up a wiki in a project, ingest a source into it, answer from it, or lint and compact it."
+description: "LLM-maintained project wiki in git (wiki/). Use to set up a project wiki, ingest a source or owner decision, answer with citations and file back, or lint and compact wiki pages."
 ---
 
 # LLM wiki
@@ -25,8 +25,8 @@ Pages come in two kinds. **As-built** pages describe the code as it stands, and 
 1. Read `wiki/AGENTS.md` and `wiki/README.md` if they exist. They override anything general in this skill.
 2. Follow one branch to its last step:
    - **Set up**, when `wiki/AGENTS.md` doesn't exist: [references/setup.md](references/setup.md). Then take the branch the owner asked for, if any.
-   - **Ingest** a new source: [references/ingest.md](references/ingest.md).
-   - **Answer** a question from the wiki, and file the answer back: [references/query.md](references/query.md).
+   - **Ingest** a new source or owner decision/remarks: [references/ingest.md](references/ingest.md).
+   - **Answer** a question from the wiki with citations and file the answer back (quick lookups need no skill): [references/query.md](references/query.md).
    - **Lint**, audit, merge or compact pages: [references/maintain.md](references/maintain.md).
 
 Every branch that edits the wiki finishes with `python3 <skill>/scripts/lint.py wiki` printing `clean`. Whatever the branch, when you notice pages overlapping, a page gone stale or an index too long to scan, suggest a compact pass to the owner: they often aren't looking at the wiki, so the agent sees the mess first.

@@ -86,39 +86,19 @@ Use one overview plus focused detail instead of one giant diagram. A diagram sho
 
 Use the source project's visual language when one exists. Otherwise choose a quiet editorial direction based on the subject matter, not a generic product aesthetic. Choose one dominant explanatory composition—such as an annotated map, aligned comparison, mechanism stage, or timeline—and make the rest of the page support it.
 
-Do not generate “presentation slop”:
-
-- no giant gradient hero for a technical explanation
-- no glassmorphism, glowing orbs, decorative grids, or fake browser chrome
-- no card grid when headings, prose, or a table express the hierarchy better
-- no fake KPIs, badges, severity labels, or status colors without source evidence
-- no repeated oversized section titles and empty viewport-height panels in document mode
-- no autoplay entrances, pulsing nodes, parallax, or animation that does not encode change
-- no architecture inferred from directory names alone
-- no unlabeled arrows, unexplained colors, or diagrams mixing abstraction levels
-
-Use whitespace to separate ideas, not to make the artifact look expensive. Use cards only for genuine peers with repeated structure or independent actions.
+Lead with quiet editorial design tied to the subject:
+- Clear typography and whitespace-separated sections for hierarchy; tables or prose over cards unless items are genuine peers with repeated structure or independent actions.
+- Direct, source-evidenced labels, numbers, and status indicators (with every arrow, color, and abstraction level labeled explicitly).
+- Architecture and relationships grounded in actual code inspection rather than directory guesses.
+- Motion only when it directly encodes state change or transitions, with `prefers-reduced-motion` support.
 
 ### 5. Implement the smallest suitable artifact
 
 Prefer plain semantic HTML, CSS, inline SVG, and a small amount of vanilla JavaScript. Use a framework only when state complexity justifies it; bundle the final result back into one offline HTML file.
 
-Load [component contracts](references/component-contracts.md). Add `<style id="html-artifacts-components"></style>` to the document, then run `python scripts/inline-components.py /absolute/path/to/artifact.html` to inline `assets/artifact-components.css`. When the artifact needs a provided page grid, figure shell, control, stepper, outcome panel, or scroll region, use the canonical markup and classes instead of recreating it. Steppers must use the contract's inline SVG line and marker; never substitute a CSS pseudo-element, border, clip path, or arrow character. Override subject tokens; do not fork connector geometry, responsive state layouts, or interaction mechanics. Build custom visuals only when no provided component fits the governing question.
+When the artifact uses a provided page grid, figure shell, control, stepper, outcome panel, or scroll region, load [component contracts](references/component-contracts.md), add `<style id="html-artifacts-components"></style>`, and run `python3 <skill-dir>/scripts/inline-components.py /absolute/path/to/artifact.html` to inline `assets/artifact-components.css`. Use the canonical markup and classes (including inline SVG lines/markers for steppers) and override subject tokens without forking connector geometry or interaction mechanics. Build custom visuals only when no provided component fits the governing question.
 
-Required implementation qualities:
-
-- semantic landmarks and ordered headings
-- native buttons, links, tables, and `<details>` where appropriate
-- visible keyboard focus and no hover-only information
-- responsive reflow at 320 CSS px; intentional overflow only for irreducible diagrams/tables
-- no color-only meaning; label states and relationships directly
-- accessible text equivalent for complex diagrams
-- `prefers-reduced-motion` support whenever motion exists
-- print styles that remove controls, expand disclosures, and preserve the canonical explanation
-- escaped untrusted/code text; safely serialized embedded data
-- no secrets, tokens, private environment values, or unrelated source content
-
-Load [quality and validation](references/quality-and-validation.md) while implementing.
+Load [quality and validation](references/quality-and-validation.md) while implementing; satisfy its offline-bundling, semantic HTML/accessibility, responsive (320px), reduced-motion, print, safe-escaping, and secret-redaction requirements.
 
 ### 6. Validate the bundled result
 
@@ -141,13 +121,14 @@ If browser automation is unavailable, perform the checks you can and explicitly 
 
 ### 7. Deliver
 
-After validation, open the final artifact with:
+After validation, open the final artifact locally using the platform opener (`open` on macOS, `xdg-open` on Linux):
 
 ```bash
-xdg-open /absolute/path/to/artifact.html
+open /absolute/path/to/artifact.html      # macOS
+xdg-open /absolute/path/to/artifact.html  # Linux
 ```
 
-Run `xdg-open` as the last artifact action so the user sees the same file that passed validation. If `xdg-open` is unavailable or fails, report that instead of claiming the artifact was opened. Do not substitute publishing or uploading.
+Run the opener as the last artifact action so the user sees the same file that passed validation. If opening is unavailable or fails, report that instead of claiming the artifact was opened. Do not substitute publishing or uploading.
 
 Then report:
 
@@ -157,10 +138,3 @@ Then report:
 - any known omissions or unverified behavior
 
 Do not paste the full HTML into chat unless asked.
-
-## References
-
-- [Content patterns](references/content-patterns.md) — load for codebase, feature, PR/diff, incident, data, causal, and presentation artifacts.
-- [Component contracts](references/component-contracts.md) — load before implementation; use the canonical component markup with `assets/artifact-components.css`.
-- [Quality and validation](references/quality-and-validation.md) — load while implementing and testing the HTML.
-- [Research basis](references/research-basis.md) — read when maintaining or revising this skill's guidance.

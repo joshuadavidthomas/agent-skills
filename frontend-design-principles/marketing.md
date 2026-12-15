@@ -83,10 +83,10 @@ Don't default to solid colors. Create atmosphere and depth:
 - **Gradient meshes** — organic, flowing color transitions
 - **Noise and grain** — texture that feels physical
 - **Geometric patterns** — repeated shapes as visual rhythm
-- **Layered transparencies** — glassmorphism, overlapping translucent panels
-- **Dramatic shadows and glows** — light as design element
-- **Parallax depth** — layers that move independently
-- **Decorative borders and clip-paths** — shaped containers
+- **Layered transparencies** — translucent surfaces anchored to a clear visual concept (not arbitrary glass cards)
+- **Atmospheric shadows and glows** — intentional lighting that serves the composition (scoped to marketing/editorial pages, not data-dense apps)
+- **Parallax depth** — layers that move independently (respect `prefers-reduced-motion`)
+- **Shaped containers and clip-paths** — purposeful editorial geometry
 - **Print textures** — halftone, duotone, stipple effects
 - **Knockout typography** — text that reveals background
 
@@ -117,7 +117,7 @@ Generic AI-generated marketing sites share telltale patterns. Avoid:
 - **Predictable layouts**: Hero → features grid → testimonials → CTA (without variation)
 - **Stock photography energy**: Even with real photos, generic composition
 - **Decorative blobs**: Floating gradient shapes with no purpose
-- **"Modern" without meaning**: Glass cards, subtle gradients, soft shadows — assembled without vision
+- **"Modern" without meaning**: generic glass cards, default drop shadows, or gradients assembled without a cohesive concept
 
 Every choice should be rooted in the specific context. Ask: "Would I remember this site tomorrow?"
 

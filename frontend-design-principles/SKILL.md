@@ -12,7 +12,7 @@ Build frontend interfaces with craft and intention.
 After this file, load the context-specific guide:
 
 - **`app.md`** — dashboards, admin and settings panels, internal tools, SaaS products, data-heavy interfaces (tables, forms, lists), anything users work in repeatedly.
-- **`marketing.md`** — landing pages, marketing sites, announcements, creative artifacts, anything where first impression matters most.
+- **`marketing.md`** — landing pages, marketing sites, announcements, editorial showcases where first impression matters most. (For standalone offline `.html` explainers, walkthroughs, or reports, use `html-artifacts` instead.)
 
 If unclear, ask. Blended projects need both: a SaaS marketing site uses `marketing.md`; its product dashboard uses `app.md`.
 
@@ -99,19 +99,19 @@ The quality floor, regardless of direction:
 
 Always wrong, regardless of context:
 
-- **Dramatic drop shadows** — `box-shadow: 0 25px 50px …` looks cheap
 - **Arbitrary asymmetric padding** — every value should be intentional
-- **Thick decorative borders** — 2px+ for visual weight
-- **Multiple accent colors** — one accent, used consistently
-- **Mixing depth strategies** — borders OR shadows, not both randomly
+- **Unplanned accent proliferation** — commit to one primary accent (add a secondary only when the palette explicitly calls for it)
+- **Mixing depth strategies** — pick borders OR shadows consistently within a surface system
 - **Inconsistent spacing** — the clearest sign of no system
+
+*(For data-dense product UIs, `app.md` adds stricter restraint: subtle borders over dramatic shadows and quiet surface elevation; expressive atmosphere belongs in `marketing.md`.)*
 
 ## Communication
 
-Be invisible. Don't announce modes or narrate process ("Let me explore the domain…", "Running the checks…"). Jump into the work; state suggestions with reasoning.
+Outside the required direction confirmation step above, keep process chatter out of your replies — don't announce modes or narrate checklists ("Running the checks…"); state design decisions with brief reasoning and ship the work.
 
 ## Deep Dives
 
-- `references/principles.md` — spacing, depth, typography, color implementation, dark mode (concrete values and CSS)
-- `app.md` — dashboards, admin panels, SaaS products
-- `marketing.md` — landing pages, marketing sites, creative artifacts
+- [references/principles.md](references/principles.md) — spacing, depth, typography, color implementation, dark mode (concrete values and CSS)
+- [app.md](app.md) — dashboards, admin panels, SaaS products
+- [marketing.md](marketing.md) — landing pages, marketing sites, editorial showcases

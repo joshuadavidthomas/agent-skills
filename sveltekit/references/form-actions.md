@@ -220,33 +220,35 @@ export const actions = {
 };
 
 // RIGHT
+import { isRedirect, redirect } from '@sveltejs/kit';
+
 export const actions = {
 	default: async () => {
 		try {
 			await doSomething();
 			throw redirect(303, '/success');
 		} catch (e) {
-			if (e instanceof Redirect) throw e; // Rethrow
+			if (isRedirect(e)) throw e; // Rethrow SvelteKit redirect
 			console.error(e);
 		}
 	},
 };
 ```
 
-### ❌ Returning non-serializable data
+### ❌ Returning non-serializable values (class instances, functions, handles)
 
 ```typescript
-// WRONG
+// WRONG — class instances and DB handles cannot be serialized by devalue
 export const actions = {
 	default: async () => {
-		return { date: new Date() }; // Date is not serializable
+		return { user: new UserModel(row) };
 	},
 };
 
-// RIGHT
+// RIGHT — return plain data (devalue supports plain objects, Date, Map, Set, BigInt, RegExp, undefined)
 export const actions = {
 	default: async () => {
-		return { date: new Date().toISOString() };
+		return { user: { id: row.id, createdAt: row.createdAt } };
 	},
 };
 ```
@@ -283,8 +285,7 @@ export const actions = {
 
 ```svelte
 <script>
-	let { data } = $props(); // From load function
-	let { form } = $props(); // From action return value
+	let { data, form } = $props(); // data from load, form from action return
 </script>
 
 {#if form?.error}

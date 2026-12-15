@@ -2,7 +2,7 @@
 
 Server-first validation with progressive enhancement. Schema defined once, server validates, client displays errors.
 
-This reference covers the SvelteKit boundary: form actions, `fail()`, field-shaped errors, and progressive enhancement. If the component uses shadcn-svelte or bits-ui controls, pair this with the Svelte component guidance in [`../../svelte5/references/shadcn-svelte-forms.md`](../../svelte5/references/shadcn-svelte-forms.md).
+This reference covers the SvelteKit boundary: form actions, `fail()`, field-shaped errors, and progressive enhancement. If the component uses shadcn-svelte or bits-ui controls, pair this with the `svelte5` skill's `shadcn-svelte-forms` reference.
 
 ## Pattern Overview
 
@@ -160,7 +160,7 @@ export class FormErrors {
   clear = (e: Event) => {
     const name = (e.currentTarget as HTMLInputElement).name;
     if (!this.#cleared.includes(name)) {
-      this.#cleared = [...this.#cleared, name];
+      this.#cleared.push(name);
     }
   };
 
@@ -228,7 +228,7 @@ This gives good UX without client-side validation:
 
 ## Grouped Fields with Field.Set
 
-For related fields like password confirmation, use `Field.Set` to group them. For checkbox/radio card rows, label wrapping, and other shadcn-svelte form structure details, use [`../../svelte5/references/shadcn-svelte-forms.md`](../../svelte5/references/shadcn-svelte-forms.md).
+For related fields like password confirmation, use `Field.Set` to group them. For checkbox/radio card rows, label wrapping, and other shadcn-svelte form structure details, use the `svelte5` skill's `shadcn-svelte-forms` reference.
 
 ```svelte
 <Field.Set>
