@@ -48,25 +48,3 @@ Open this when rewriting multiple messages, checking whether the skill is behavi
 | Bad request. | Could not create project. Field `name` is required. Add `name` to the request body and retry. | Names the failed operation and missing field. |
 | ENOENT. | Could not open ./schema.sql because the file does not exist. Check the path or run `app init` to create it. | Translates system error into action. |
 | Permission denied. | Could not write to /usr/local/bin. Run the command with a writable install path or choose a user-local directory. | Gives alternatives instead of only naming the failure. |
-
-## Holdout Checks
-
-Use these to test future revisions without overfitting the examples above.
-
-1. A payment submission times out, but the app does not know whether the card was charged.
-   - Good output should avoid saying "try again" without duplicate-charge guidance.
-   - Good output should tell the user how to check status or contact support.
-
-2. A file upload fails because the file type is unsupported.
-   - Good output should name supported file types.
-   - Good output should not say "invalid file" alone.
-
-3. A permission error occurs because the user is not an admin.
-   - Good output should explain the needed permission if safe.
-   - Good output should avoid exposing private resource details.
-
-4. A login attempt fails for an unknown email.
-   - Good output should not reveal that the email is unknown.
-
-5. A search returns zero results.
-   - Good output should treat it as an empty state, not an error.

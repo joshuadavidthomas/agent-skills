@@ -18,9 +18,9 @@ Use this skill for:
 
 ## Structure
 
-- `SKILL.md` — core runtime guidance: message shape, validation rules, accessibility/placement notes, security/privacy gate, CLI error patterns, and questions to ask before accepting a generic fallback
-- `references/source-backed-patterns.md` — source-backed notes from Wix, GOV.UK, Nielsen Norman Group, Atlassian, Microsoft, Shopify, and OWASP
-- `references/rewrite-examples.md` — before/after examples and holdout checks for testing future changes
+- `SKILL.md` — core runtime guidance: priority rules, message shape, account-enumeration security gate, and completion check
+- `references/domain-patterns.md` — form validation, UI placement/accessibility/empty states, CLI/API errors, and pushing back on generic fallbacks
+- `references/rewrite-examples.md` — before/after examples across UI, validation, empty states, auth, and CLI
 
 ## Core idea
 
@@ -48,7 +48,7 @@ This skill synthesizes guidance from:
 - [Shopify Polaris: Error messages](https://polaris.shopify.com/content/error-messages)
 - [Shopify Polaris: Inline error](https://polaris.shopify.com/components/inline-error)
 - [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet)
-- [`writing`](../writing/SKILL.md), for general prose discipline
+- [`writing-for-humans`](../writing-for-humans/SKILL.md), for general prose discipline
 
 ## Scope boundary
 
