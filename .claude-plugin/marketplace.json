@@ -8,73 +8,108 @@
   },
   "plugins": [
     {
+      "name": "coding-standards",
+      "source": "./",
+      "description": "Language-agnostic coding standards for design-level code review and architecture judgment",
+      "skills": "./coding-standards",
+      "strict": false
+    },
+    {
       "name": "coolify-compose",
       "source": "./",
-      "description": "Convert Docker Compose files to Coolify templates",
+      "description": "Convert Docker Compose files for Coolify deployments and service templates",
       "skills": "./coolify-compose",
       "strict": false
     },
     {
-      "name": "crafting-effective-readmes",
+      "name": "english-please",
       "source": "./",
-      "description": "Write audience-aware and effective README files",
-      "skills": "./crafting-effective-readmes",
+      "description": "User-invoked interrupt to unpack dense technical or post-subagent explanations into plain English",
+      "skills": "./english-please",
       "strict": false
     },
     {
-      "name": "diataxis",
+      "name": "feature-planning-artifacts",
       "source": "./",
-      "description": "Apply the Diátaxis documentation framework",
-      "skills": "./diataxis",
+      "description": "Run one gated stage of a HumanLayer-style feature planning bundle",
+      "skills": "./feature-planning-artifacts",
       "strict": false
     },
     {
       "name": "frontend-design-principles",
       "source": "./",
-      "description": "Design-focused frontend guidance",
+      "description": "Establish domain-specific visual design direction for greenfield UIs",
       "skills": "./frontend-design-principles",
+      "strict": false
+    },
+    {
+      "name": "grug-brained-dev",
+      "source": "./",
+      "description": "Adversarial simplification interrupt in Grug voice against complexity demons",
+      "skills": "./grug-brained-dev",
       "strict": false
     },
     {
       "name": "html-artifacts",
       "source": "./",
-      "description": "Generate interactive HTML explainers, PR walkthroughs, and presentations",
+      "description": "Generate self-contained offline HTML explainers, PR walkthroughs, and slide decks",
       "skills": "./html-artifacts",
+      "strict": false
+    },
+    {
+      "name": "improve",
+      "source": "./",
+      "description": "Read-only senior-advisor codebase audit handing high-leverage findings to writing-plans",
+      "skills": "./improve",
       "strict": false
     },
     {
       "name": "improving-prompts",
       "source": "./",
-      "description": "Improve CLAUDE.md, AGENTS.md, and skill prompts",
+      "description": "Diagnose failing behavior and tighten CLAUDE.md, AGENTS.md, and prompts",
       "skills": "./improving-prompts",
+      "strict": false
+    },
+    {
+      "name": "jj",
+      "source": "./",
+      "description": "Jujutsu (jj) version control workflows, revsets, bookmarks, history, and workspaces",
+      "skills": "./jj",
       "strict": false
     },
     {
       "name": "llm-wiki",
       "source": "./",
-      "description": "Set up, ingest into, and lint an LLM-maintained project wiki",
+      "description": "Set up, ingest into, query, and lint an LLM-maintained project wiki",
       "skills": "./llm-wiki",
       "strict": false
     },
     {
       "name": "reducing-entropy",
       "source": "./",
-      "description": "Code/design review with a bias toward deletion",
+      "description": "Adversarial deletion-biased design and refactor pass",
       "skills": "./reducing-entropy",
       "strict": false
     },
     {
       "name": "researching-codebases",
       "source": "./",
-      "description": "Coordinate sub-agents for complex codebase research",
+      "description": "Coordinate subagents for multi-file codebase research and .research/ notes",
       "skills": "./researching-codebases",
       "strict": false
     },
     {
-      "name": "skill-authoring",
+      "name": "roadmap",
       "source": "./",
-      "description": "Create and refine high-signal agent skills",
-      "skills": "./skill-authoring",
+      "description": "Build evidence-backed Now/Next/Later software and product roadmaps",
+      "skills": "./roadmap",
+      "strict": false
+    },
+    {
+      "name": "roadmap-to-improve-plans",
+      "source": "./",
+      "description": "Turn selected roadmap opportunities into grouped NNN improvement plan batches",
+      "skills": "./roadmap-to-improve-plans",
       "strict": false
     },
     {
@@ -92,38 +127,73 @@
       "strict": false
     },
     {
+      "name": "skill-authoring",
+      "source": "./",
+      "description": "Create, synthesize, review, test, debug, and refine agent skills",
+      "skills": "./skill-authoring",
+      "strict": false
+    },
+    {
+      "name": "strategic-roadmap",
+      "source": "./",
+      "description": "Run an audit-shaped repo opportunity discovery pass into .agents/ROADMAP.md",
+      "skills": "./strategic-roadmap",
+      "strict": false
+    },
+    {
       "name": "svelte5",
       "source": "./",
-      "description": "Svelte 5 runes and migration guidance",
+      "description": "Svelte 5 runes, component patterns, and migration guidance",
       "skills": "./svelte5",
       "strict": false
     },
     {
       "name": "sveltekit",
       "source": "./",
-      "description": "SvelteKit routing, data loading, forms, and auth",
+      "description": "SvelteKit routing, data loading, forms, auth, SSR, and remote functions",
       "skills": "./sveltekit",
-      "strict": false
-    },
-    {
-      "name": "writing",
-      "source": "./",
-      "description": "General prose doctrine: Orwell's rules, Strunk's composition, and the AI trope catalog",
-      "skills": "./writing",
-      "strict": false
-    },
-    {
-      "name": "writing-error-messages",
-      "source": "./",
-      "description": "Write specific, actionable, safe error messages",
-      "skills": "./writing-error-messages",
       "strict": false
     },
     {
       "name": "writing-cli-skills",
       "source": "./",
-      "description": "Guide for building high-quality CLI tool skills",
+      "description": "Guide for authoring and reviewing CLI tool wrapper skills",
       "skills": "./writing-cli-skills",
+      "strict": false
+    },
+    {
+      "name": "writing-error-messages",
+      "source": "./",
+      "description": "Write specific, actionable, accessible, account-enumeration-safe error messages",
+      "skills": "./writing-error-messages",
+      "strict": false
+    },
+    {
+      "name": "writing",
+      "source": "./",
+      "description": "Decide who a piece of writing is for and route to the skill for that reader",
+      "skills": "./writing",
+      "strict": false
+    },
+    {
+      "name": "writing-documentation",
+      "source": "./",
+      "description": "Write and audit READMEs and Diátaxis-structured docs/ trees",
+      "skills": "./writing-documentation",
+      "strict": false
+    },
+    {
+      "name": "writing-for-humans",
+      "source": "./",
+      "description": "Prose rules for explanations, summaries, reports, PRs, and other human-facing writing",
+      "skills": "./writing-for-humans",
+      "strict": false
+    },
+    {
+      "name": "writing-plans",
+      "source": "./",
+      "description": "Write self-contained, PR-sized implementation plans for a fresh executor",
+      "skills": "./writing-plans",
       "strict": false
     },
     {
