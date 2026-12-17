@@ -111,42 +111,20 @@ Work outside-in — settle each boundary before the next:
 4. Each `+server.ts` under protection re-checks auth itself.
 5. **Check:** a direct request to a protected endpoint with no session is rejected.
 
-## Common Mistakes (Agent Failure Modes)
+## Quick Reference & Disclosed Guides
 
-- **Fetching server-owned data in `onMount`** → use server `load`.
-- **Using `$effect` to push query/page state into navigation** → update the URL in the control's event handler or form submission; derive display values from `data` when needed.
-- **Using universal load for secrets** → move to `+page.server.ts` or `+layout.server.ts`.
-- **Returning classes/functions from load** → return serializable plain data.
-- **Calling `redirect()` / `error()` without `throw`** → throw them.
-- **Protecting endpoints via layouts** → check auth in every `+server.ts`.
-- **Doing auth policy in hooks only** → hooks populate `locals`; routes enforce.
-- **Silently skipping auth when DB/session infrastructure is missing** → fail closed.
-- **Putting login inside the protected route group** → keep auth pages outside protected layouts.
-- **Building JS-only forms** → use native forms + actions + progressive enhancement.
-- **Trusting client validation** → validate on the server boundary.
-- **Rendering shadcn-svelte validation with raw wrappers** → use `Field.Field`, `Field.Label`, and `Field.Error` in the component.
-- **Using remote functions without auth/validation** → treat them as server endpoints.
-- **Using browser APIs during SSR** → gate with effects/browser-only logic.
-- **Using svelte5 component advice for app data flow** → load the SvelteKit reference.
-
-## Quick Reference
-
-| Smell | SvelteKit default move | Reference |
-|---|---|---|
-| Route file choice unclear | Pick by runtime and boundary | [file-naming](references/file-naming.md) |
-| Protected page group | `+layout.server.ts` auth check | [auth](references/auth.md) |
-| Protected endpoint | auth check inside `+server.ts` | [auth](references/auth.md) |
-| DB/secrets in browser code | server load/action/endpoint | [load-functions](references/load-functions.md) |
-| Query/page control updates via `$effect` | event handler or form submission | [load-functions](references/load-functions.md) |
-| Form-shaped mutation | form action | [form-actions](references/form-actions.md) |
-| Field validation errors | `fail(400, { errors })` | [forms-validation](references/forms-validation.md) |
-| Bare `redirect()` or `error()` | `throw redirect(...)` / `throw error(...)` | [errors-and-redirects](references/errors-and-redirects.md) |
-| Rich object returned from load | serializable plain data | [serialization](references/serialization.md) |
-| Client-only API in SSR | effect/browser guard | [ssr-hydration](references/ssr-hydration.md) |
-| Repeated server read from client | `query()` if remote functions fit | [remote-functions](references/remote-functions.md) |
-| Imperative server mutation from client | `command()` with validation/auth | [remote-functions](references/remote-functions.md) |
-| Component API/runes issue | use svelte5 | **svelte5** |
-
-## Reference Index
-
-[File Naming](references/file-naming.md) · [Layout Patterns](references/layout-patterns.md) · [Load Functions](references/load-functions.md) · [Form Actions](references/form-actions.md) · [Forms Validation](references/forms-validation.md) · [Auth](references/auth.md) · [Errors/Redirects](references/errors-and-redirects.md) · [Serialization](references/serialization.md) · [SSR/Hydration](references/ssr-hydration.md) · [Remote Functions](references/remote-functions.md) · [Better Auth](references/better-auth.md) · [Cloudflare](references/cloudflare.md)
+| Concern / Smell | SvelteKit move | Reference |
+| --- | --- | --- |
+| Route file choice (`+page`, `+layout`, `+server`) | Pick by runtime and boundary | [file-naming.md](references/file-naming.md) |
+| Route groups, shared layouts, layout resets | Group policy, not URLs | [layout-patterns.md](references/layout-patterns.md) |
+| Server vs. universal `load`, URL/query state | Server `load`; update URL in event/form handlers (never `$effect`) | [load-functions.md](references/load-functions.md) |
+| Protected page groups, hooks, `+server.ts` endpoints | Hooks populate `locals`; fail closed in every layout and endpoint | [auth.md](references/auth.md) |
+| Better Auth setup, sessions, login/logout | Server session hooks + Svelte 5 auth client | [better-auth.md](references/better-auth.md) |
+| Cloudflare Workers / D1 bindings & Drizzle | Fail closed when `platform.env.DB` is missing | [cloudflare.md](references/cloudflare.md) |
+| Form-shaped mutations & `use:enhance` | Native `<form>` + `+page.server.ts` action first | [form-actions.md](references/form-actions.md) |
+| Field validation errors & `FormErrors` | Server validation + `fail(400, { errors })` + `Field.*` | [forms-validation.md](references/forms-validation.md) |
+| `redirect()` / `error()` control flow | Always `throw redirect(...)` / `throw error(...)` | [errors-and-redirects.md](references/errors-and-redirects.md) |
+| Crossing server → client (`devalue` vs `json()`) | Return plain data or register a `transport` hook | [serialization.md](references/serialization.md) |
+| Browser APIs during SSR / hydration mismatches | Gate in effects or `browser`; fix data boundary | [ssr-hydration.md](references/ssr-hydration.md) |
+| `query()`, `command()`, `form()` remote functions | Confirm opt-in; validate input and check auth on server | [remote-functions.md](references/remote-functions.md) |
+| Component runes, snippets, a11y, transitions | Delegate to component skill | **svelte5** |

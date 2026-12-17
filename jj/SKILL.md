@@ -9,181 +9,48 @@ metadata:
 
 # Jujutsu (jj) Version Control
 
-Jujutsu is a Git-compatible VCS with mutable commits, automatic change tracking, and an operation log that makes every action undoable.
+Git-compatible VCS with mutable commits, automatic working-copy snapshots, and a full operation log (`jj undo`, `jj op restore`). **Target version: jj 0.36+.**
 
-**Target version: jj 0.36+**
-
-## Topics
-
-| I need to... | Deep dive |
-|--------------|-----------|
-| Understand how jj relates to Git, or use raw git in a jj repo | [git-compatibility.md](references/git-compatibility.md) |
-| Write revset, fileset, or template expressions | [revsets.md](references/revsets.md) |
-| Push, pull, manage bookmarks, or work with GitHub | [bookmarks.md](references/bookmarks.md) |
-| Split, rebase, squash, or resolve conflicts | [conflicts.md](references/conflicts.md) |
-| Run parallel agents with isolated working copies | [parallel-agents.md](references/parallel-agents.md) |
-| Configure jj, set up aliases, or customize diffs | [config-reference.md](references/config-reference.md) |
+A `.jj/` directory means jj repo; both `.jj/` and `.git/` means colocated repo (Git's "detached HEAD" is normal — always inspect with `jj log` and `jj st`).
 
 ## Mental Model
 
-**The working copy is a commit.** No staging area. Every file change is auto-snapshotted into `@` when you run any `jj` command. Instead of "stage → commit," just code and describe.
+- **Working copy (`@`) is a commit.** No staging area. Every file edit is auto-snapshotted on the next `jj` command: describe → code → `jj new` → repeat.
+- **Change IDs (letters `k`–`z`, e.g. `tqpwlqmp`) stay stable across rewrites; commit IDs (hex) change.** Always reference commits by change ID.
+- **History is mutable.** Editing an older commit auto-rebases descendants; every prior state stays recoverable in `jj op log`.
+- **Bookmarks do not auto-advance.** Set or move a bookmark explicitly (`jj bookmark set <name> -r @`) before pushing (`jj git push -b <name>`).
+- **Conflicts do not block commits.** Resolve by editing conflict markers directly, then verify with `jj st`.
 
-**Change IDs are stable. Commit IDs are not.** Every commit has two identifiers:
-- **Change ID** — Stable across rewrites. Letters k–z (e.g., `tqpwlqmp`). Prefer these.
-- **Commit ID** — Content hash, changes on any rewrite. Hex digits. This is the Git commit ID in colocated repos.
+## Agent Rules (Non-Negotiable)
 
-**History is mutable.** Commits can be freely rewritten. Descendants auto-rebase. Old versions stay in the operation log.
+1. **Pass `-m` on every message-taking command** (`jj new`, `jj describe`, `jj commit`, `jj squash`) so jj never opens an interactive editor.
+2. **Use non-interactive workflows** — pass explicit file paths to `jj split <paths>`, use `jj restore --from/--to`, pass `-m` to `jj squash`, and pass `--no-pager` if the terminal lacks a pager. Never run interactive `jj split` (without paths), `jj squash -i`, or `jj resolve`.
+3. **Verify every destructive mutation** by running `jj st` after `squash`, `abandon`, `rebase`, or `restore`.
+4. **Single-quote revsets** so the shell never expands them: `jj log -r 'mine() & ::@'`. Note `::` is ancestry path while `..` is range.
+5. **Check dependency before chaining commits.** If new work does not depend on the current chain, branch off `trunk()` (`jj new trunk() --no-edit -m "..."`) and tell the user you branched off `trunk()`.
 
-**Bookmarks are not branches.** Bookmarks don't advance when new commits are created. They follow rewrites but must be explicitly set before pushing.
-→ Deep dive: [bookmarks.md](references/bookmarks.md)
-
-**Conflicts don't block.** jj allows committing conflicted files. Resolve at your convenience by editing conflict markers directly, then verify with `jj st`.
-→ Deep dive: [conflicts.md](references/conflicts.md)
-
-## Agent Rules
-
-Non-negotiable when operating as an automated agent:
-
-1. **Always use `-m` for messages.** Never invoke a command that opens an editor. Commands that need `-m`: `jj new`, `jj describe`, `jj commit`, `jj squash`.
-2. **Never use interactive commands.** `jj split` (without file paths), `jj squash -i`, `jj resolve` — all hang. Use file-path args or `jj restore` workflows.
-3. **Verify after mutations.** Run `jj st` after `squash`, `abandon`, `rebase`, `restore`, or any destructive op.
-4. **Use change IDs, not commit IDs.** Change IDs survive rewrites.
-5. **Quote revsets.** Always single-quote: `jj log -r 'mine() & ::@'`.
-
-### Agent-Specific Configuration
-
-```toml
-# agent-jj-config.toml
-[user]
-name = "Agent"
-email = "agent@example.com"
-
-[ui]
-editor = "TRIED_TO_RUN_AN_INTERACTIVE_EDITOR"
-diff-formatter = ":git"
-paginate = "never"
-```
-
-Launch with: `JJ_CONFIG=/path/to/agent-jj-config.toml <agent-harness>`
-→ Deep dive: [config-reference.md](references/config-reference.md)
-
-## Core Workflow
-
-The daily loop: **describe → code → new → repeat.**
-
-```bash
-jj describe -m "feat: add user validation"
-# make changes — auto-tracked, no `add` needed
-jj st && jj diff
-jj new -m "feat: add error handling"
-```
-
-### Curating History
-
-```bash
-jj squash -m "feat: final clean message"   # fold working copy into parent
-jj absorb                                   # auto-distribute hunks to right ancestor
-jj abandon @                               # drop a failed experiment
-```
-→ Deep dive: [command-gotchas.md](references/command-gotchas.md)
-
-### Non-Linear Work
-
-When new work doesn't depend on the current chain, branch off trunk:
-
-```bash
-# Create sibling from trunk (doesn't move @)
-jj new trunk() --no-edit -m "fix: correct timezone handling"
-jj edit <bugfix-change-id>
-# ... fix the bug ...
-
-# Return to original work
-jj log -r 'heads(trunk()..)'
-jj edit <feature-change-id>
-```
-
-**Agent rule:** Before creating a new commit, decide if it depends on the current chain. If not, branch off trunk and flag the divergence to the user.
-
-### Pushing Changes
-
-```bash
-jj bookmark set feat -r @
-jj git push -b feat
-```
-
-Bookmarks must be set before pushing — they don't auto-advance.
-→ Deep dive: [bookmarks.md](references/bookmarks.md)
-
-## Essential Commands
+## Daily Loop & Essential Commands
 
 | Task | Command |
-|------|---------|
-| Check status | `jj st` |
-| View diff / log | `jj diff` / `jj log` |
-| Describe current commit | `jj describe -m "message"` |
-| Start new work | `jj new -m "task description"` |
-| Edit an older commit | `jj edit <change-id>` |
-| Squash into parent | `jj squash` |
-| Auto-distribute changes | `jj absorb` |
-| Abandon a commit | `jj abandon <change-id>` |
-| Undo last operation | `jj undo` |
-| View operation history | `jj op log` |
-| Restore to earlier state | `jj op restore <op-id>` |
-| Create/move bookmark | `jj bookmark create <n> -r @` / `jj bookmark set <n> -r @` |
-| Push / fetch | `jj git push -b <bookmark>` / `jj git fetch` |
+| --- | --- |
+| Status / diff / log | `jj st` / `jj diff` / `jj log` |
+| Describe current change | `jj describe -m "message"` |
+| Start next change (or branch off trunk) | `jj new -m "msg"` / `jj new trunk() -m "msg"` |
+| Switch to / edit an older change | `jj edit <change-id>` |
+| Fold `@` into parent / distribute hunks | `jj squash -m "msg"` / `jj absorb` |
+| Drop a change | `jj abandon <change-id>` |
+| Create or move bookmark & push | `jj bookmark set <name> -r @ && jj git push -b <name>` |
+| Fetch from remote | `jj git fetch` |
+| Undo / inspect history / restore | `jj undo` / `jj op log` / `jj op restore <op-id>` / `jj evolog -r <id>` |
 
-For Git translations: [references/git-to-jj.md](references/git-to-jj.md)
+## Deep Dives (Pick the Branch)
 
-## Recovery
-
-```bash
-jj undo                      # undo last op; repeatable
-jj op log                    # full operation history
-jj op restore <op-id>        # jump to any past state
-jj evolog -r <change-id>     # see how a change evolved
-```
-
-## Detecting a jj Repo
-
-`.jj/` directory = jj repo. Both `.jj/` and `.git/` = colocated repo. Always use `jj` commands. Git's "detached HEAD" is normal in colocated repos — use `jj log` for real state.
-
-## Common Mistakes
-
-| Mistake | Fix |
-|---------|-----|
-| Omitting `-m` on commands | Always pass `-m` — editor hangs agents |
-| Using `jj split` without file paths | Provide paths or use the `jj restore` workflow |
-| Forgetting to set bookmark before push | `jj bookmark set <name> -r @` first |
-| Using commit IDs instead of change IDs | Change IDs (letters k–z) survive rewrites |
-| Unquoted revset expressions | Always single-quote: `'mine() & ::@'` |
-| Confusing `::` vs `..` operators | `::` = ancestry path, `..` = range (see [revsets.md](references/revsets.md)) |
-| Creating workspaces as subdirectories | Must be sibling dirs, not children |
-
-## Reference Index
-
-**Git Interop:**
-- [references/git-to-jj.md](references/git-to-jj.md) — Git-to-jj command mapping
-- [references/git-experts.md](references/git-experts.md) — Why jj improves on Git
-- [references/git-compatibility.md](references/git-compatibility.md) — Git interop and colocated repos
-
-**Commands:**
-- [references/command-gotchas.md](references/command-gotchas.md) — Flag semantics, quoting, deprecated flags
-
-**Revsets & Templates:**
-- [references/revsets.md](references/revsets.md) — Complete revset language spec
-- [references/filesets.md](references/filesets.md) — Complete fileset language spec
-- [references/templates.md](references/templates.md) — Complete template language spec
-
-**Sharing:**
-- [references/bookmarks.md](references/bookmarks.md) — Complete bookmarks reference
-- [references/github.md](references/github.md) — GitHub/GitLab workflow details
-
-**History:**
-- [references/conflicts.md](references/conflicts.md) — Conflict handling and marker formats
-- [references/divergence.md](references/divergence.md) — Divergent changes guide
-
-**Config:**
-- [references/config-reference.md](references/config-reference.md) — Full configuration reference
-
-**Workspaces:**
-- [references/parallel-agents.md](references/parallel-agents.md) — Parallel agent setup guide
+| When you need to... | Read |
+| --- | --- |
+| Translate Git commands or work at the Git/colocated boundary | [git.md](git.md) · [references/git-to-jj.md](references/git-to-jj.md) |
+| Write revset, fileset, or template expressions | [revsets.md](revsets.md) |
+| Push, pull, manage bookmarks, or open GitHub/GitLab PRs | [sharing.md](sharing.md) |
+| Split, rebase, squash, resolve conflicts, or fix divergent changes | [history.md](history.md) · [references/divergence.md](references/divergence.md) |
+| Run parallel agents in sibling workspaces (never nested subdirectories) | [workspaces.md](workspaces.md) |
+| Configure jj, aliases, diff/merge tools, or operator `JJ_CONFIG` | [config.md](config.md) (run `jj config list` / `jj help config` for live keys) |
+| Check flag semantics, quoting rules, or deprecated flags | [references/command-gotchas.md](references/command-gotchas.md) |
