@@ -5,162 +5,51 @@ description: Error message copy for UI failures, form validation, auth/recovery 
 
 # Writing Error Messages
 
-## Quick Start
+Write error copy that is **specific, actionable, non-blaming, accessible, and safe**. Pair with `writing-for-humans` for general prose clarity.
 
-Before writing, identify:
+## Priority rules (conflict resolution)
 
-1. **Audience:** end user, admin, developer, support agent, or operator.
-2. **Failure:** what action failed and what still happened successfully.
-3. **Cause:** known, unknown, user-correctable, service-side, third-party, or security-sensitive.
-4. **Recovery:** what the reader can do now, what the system will do next, and where they can get help.
+When constraints pull in opposite directions, apply this order:
 
-Then write this shape:
+1. **Security beats specificity** (prevent **account enumeration** and information leaks).
+2. **Accessibility and recovery beat brand voice.**
+3. **Known facts beat invented causes.**
+4. **High-stakes contexts beat humor and warmth.**
+5. **Field-level validation can be shorter than product-failure copy.**
+6. **Developer/CLI errors can include technical detail when the reader can act on it.**
 
-```text
-[What happened]
-[Reassurance if useful]. [Why it happened, if known and safe]. [Specific next action]. [Backup path if it keeps happening].
-```
+## Workflow & message shape
 
-Example:
-
-```text
-Unable to connect your account
-Your changes were saved, but we couldn't connect the account because of an issue on our end. Try connecting again. If this keeps happening, contact support.
-```
-
-## Core Rules
-
-| Rule | Do | Avoid |
-|------|----|-------|
-| Say what happened | "We couldn't save your file." | "Something went wrong." |
-| Say what was not affected | "Your draft was saved." | Leaving the user to wonder if data was lost |
-| Give the next action | "Check the card number and try again." | "OK" / "Close" as the only path |
-| Use plain language | "We couldn't connect to Dropbox." | "Fetch failed" / "credentials denied" |
-| Avoid blame | "Store name is required." | "You forgot to enter a store name." |
-| Match the stakes | Calm, direct, respectful | "Oops!" / jokes / cutesy tone |
-| Be specific when safe | "Enter a date in the past." | "Invalid input." |
-| Be generic when security requires it | "Invalid email or password." | "That email exists, but the password is wrong." |
-
-## Message Anatomy
-
-Use only the pieces the situation needs.
-
-| Piece | Purpose | Pattern |
-|-------|---------|---------|
-| Title | Summarize the failed action | "Couldn't save changes" |
-| Body | Explain consequence and cause | "Your changes are still open, but we couldn't save them because the connection dropped." |
-| Primary action | Tell the reader what to do | "Try again", "Update details", "Choose another file" |
-| Backup path | Provide a way out | "If this keeps happening, contact support." |
-| Diagnostic detail | Help technical readers or support | Error code, request ID, expected/received values, log location |
-
-Keep UI body copy to 1-2 sentences when possible. Put longer diagnostic details in expandable text, logs, or support context.
-
-## References
-
-- Open `references/source-backed-patterns.md` when auditing many messages, resolving wording tradeoffs, or checking source-backed rationale.
-- Open `references/rewrite-examples.md` when rewriting multiple messages or testing whether the skill is producing the right shape.
-
-## Validation and Form Errors
-
-For field-level errors:
-
-- Put the message next to the field and summarize errors at the top for long forms.
-- Match the field label or question so the reader can connect the message to the control.
-- Say how to fix it, not only that it is wrong.
-- Preserve the user's input so they can correct it.
-- Do not validate before the user has had a fair chance to finish typing.
-
-Good patterns:
+1. Identify **audience**, **failed action** (and what was *not* affected), **cause** (known, unknown, user-fixable, service-side, or security-sensitive), and **recovery path**.
+2. Assemble only the pieces the situation needs:
 
 ```text
-Enter an email address
-Enter a date in the past
-Password must be at least 12 characters
-Choose a file smaller than 10 MB
+[Title: what failed]
+[Reassurance if useful]. [Known, safe cause]. [Specific next action]. [Backup path / request ID if it persists].
 ```
 
-Avoid:
+Keep UI body copy to **1–2 sentences**; put verbose diagnostic details in expandable disclosures, logs, or support context. State facts plainly in active, non-blaming language ("Store name is required", "We couldn't connect to Dropbox — try reconnecting your account").
 
-```text
-This field is required
-Invalid input
-You entered an illegal value
-Validation failed
-```
+## Security & account-enumeration gate
 
-## Placement, Accessibility, and Empty States
+Use generic copy whenever specifics would expose account existence, lock state, permissions, private records, or internal infrastructure:
 
-- Put the error where the reader is looking: near the field, control, toast source, or failed item.
-- Do not rely on color alone. Include visible text, icons or labels, and machine-readable semantics when working in UI code.
-- For form pages, move focus to the error summary or first error according to the product's accessibility pattern.
-- Preserve the user's work whenever possible.
-- Do not turn an empty result into an error. If nothing failed, write an empty state: "No invoices found" plus the next useful action.
+- **Login:** `"Invalid email or password."`
+- **Password recovery:** `"If an account exists for that email address, we'll send password reset instructions."`
+- **Account lock / access edge cases:** `"We couldn't sign you in. Follow the recovery steps or contact support."`
 
-## Security and Privacy Gate
+Always pair generic security copy with a safe next path (recovery flow, support link, or request ID).
 
-Specificity is not always better. Use a generic message when detail could reveal account existence, permissions, private data, system internals, fraud signals, or security policy.
+## Disclosed branches
 
-Use generic copy for login and account recovery:
+- Load [references/domain-patterns.md](references/domain-patterns.md) when writing **form validation**, **UI placement/accessibility/empty states**, **CLI or developer API errors**, or pushing back on a request for a **"generic error"**.
+- Load [references/rewrite-examples.md](references/rewrite-examples.md) when auditing or rewriting a batch of existing messages across UI, validation, empty states, auth, and CLI.
 
-```text
-Invalid email or password
-If an account exists for that email address, we'll send password reset instructions.
-```
+## Completion check
 
-Do not reveal:
+Before shipping, verify every message satisfies:
 
-```text
-That email exists, but the password is wrong
-This account is locked
-No account found for this email
-```
-
-If the user needs help, give a safe path: support, recovery instructions, request ID, or an audit-safe explanation.
-
-## Developer-Facing and CLI Errors
-
-When the reader can act on technical details, include them in a structured way:
-
-```text
-Could not read config file
-Expected TOML at ./app.config.toml, but found invalid syntax on line 12: missing closing quote.
-Fix the syntax and run `app deploy` again.
-```
-
-Useful details:
-
-- What command, file, field, or resource failed.
-- What was expected and what was received.
-- The smallest fix or next diagnostic command.
-- A request ID, error code, or log path when support/debugging needs it.
-
-Still avoid stack traces, raw exception names, and internal service names unless the audience can use them.
-
-## When Asked for a Generic Error
-
-Do not accept "just write a generic error" without checking whether the product can do better. Ask:
-
-- What action was the user trying to complete?
-- What triggered this error in the code or service?
-- Is the cause known, unknown, intermittent, or security-sensitive?
-- Was anything saved, sent, charged, deleted, or left unchanged?
-- Can the user fix it, retry, wait, use another path, or contact support?
-- How often does it happen, and does it block the main flow?
-
-If the cause is truly unknown, use a generic-but-actionable fallback:
-
-```text
-Something went wrong
-Refresh the page and try again. If this keeps happening, contact support with request ID {request_id}.
-```
-
-## Final Check
-
-Before shipping, verify the message answers the reader's questions:
-
-1. What happened?
-2. Did I lose anything or create a duplicate?
-3. Why did this happen, if it is safe to say?
-4. What can I do next?
-5. What happens if I do nothing?
-6. Where can I get help if the fix does not work?
+1. **Account-enumeration / security check:** leaks zero private state, account existence, or internal stack traces.
+2. **What happened + impact:** names the failed action and reassures on unsaved/unchanged/payment state when stakes matter.
+3. **Actionable recovery:** gives a concrete next step (and support/request-ID fallback for non-trivial failures).
+4. **Plain & non-blaming:** matches field labels, avoids internal jargon for end users, and uses zero cutesy tone.

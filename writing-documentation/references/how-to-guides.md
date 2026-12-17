@@ -44,10 +44,6 @@ A how-to guide is not the place for explanation. If explanation is important, li
 
 A how-to guide should be adaptable. The user may need to apply it in different contexts or with variations. Where possible, present alternatives: "If you are using x, do a; if you prefer y, do b instead."
 
-### Omit the unnecessary
-
-Practical usability is more helpful than completeness. How-to guides should be efficient and to the point.
-
 ---
 
 ## The language of how-to guides
