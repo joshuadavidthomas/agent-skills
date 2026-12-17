@@ -131,9 +131,13 @@ Scan for the smell; the principle above carries the fix.
 | shadcn-svelte form rebuilt with raw wrappers | [shadcn-svelte-forms](references/shadcn-svelte-forms.md) |
 | Wrapper that hides native behavior | [wrapper-components-preserve-html](references/wrapper-components-preserve-html.md) |
 | Action that owns markup/state | [actions-vs-components](references/actions-vs-components.md) |
-| Dynamic list left unkeyed | [bindings-and-directives](references/bindings-and-directives.md) |
+| Dynamic list left unkeyed | [component-patterns](references/component-patterns.md) |
 | Broad `any` at the component boundary | [typescript](references/typescript.md) |
 | `{@html}` with user content | [template-tags](references/template-tags.md) |
+| Transitions, animations, or `animate:flip` | [transitions-animations](references/transitions-animations.md) |
+| `<svelte:window>`, `<svelte:boundary>`, or special elements | [special-elements](references/special-elements.md) |
+| Debugging reactivity (`$inspect`, `untrack`) | [debugging](references/debugging.md) |
+| Legacy `writable`/`derived` stores or migration | [stores](references/stores.md) / [svelte4-to-5-migration](references/svelte4-to-5-migration.md) |
 | Component behavior left untested | [testing](references/testing.md) |
 
 ## Cross-References

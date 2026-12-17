@@ -133,11 +133,13 @@ pub struct Word<'db> {
 Report diagnostics from tracked functions without affecting the return value.
 
 ```rust
+use salsa::Accumulator;
+
 #[salsa::accumulator]
 pub struct Diagnostics(Diagnostic);
 
 // Inside a tracked function:
-Diagnostics::push(db, Diagnostic { message: "type error".into(), .. });
+Diagnostics(Diagnostic { message: "type error".into(), .. }).accumulate(db);
 ```
 
 → Deep dive: [accumulators.md](accumulators.md).

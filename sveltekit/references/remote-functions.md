@@ -38,7 +38,7 @@ Do not rely on the client hiding a button. The server function is callable and m
 ## `query()` for client-triggered reads
 
 ```ts
-import { query } from '$app/server';
+import { getRequestEvent, query } from '$app/server';
 import * as v from 'valibot';
 
 export const searchUsers = query(

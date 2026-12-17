@@ -210,15 +210,13 @@ Dark mode considerations:
 - **Higher elevation = slightly lighter** (opposite of light mode shadows)
 
 
-## Custom Controls
+## Form Controls
 
-Never use native form elements (`<select>`, `<input type="date">`) for styled UI. They render OS-native widgets that can't be styled. Build custom components:
+Start with native semantic HTML controls (`<button>`, `<input>`, `<select>`, `<label>`, `<fieldset>`) so keyboard navigation, screen readers, form submission, and autofill work by default.
 
-- Custom select: trigger button + positioned dropdown
-- Custom date picker: input + calendar popover
-- Custom checkbox/radio: styled div with state management
+When visual requirements exceed native widget styling (e.g., searchable multi-select, range date picker, command menu), use an accessible headless primitive (such as bits-ui, Radix, or React Aria) rather than building click-handled `<div>` controls from scratch.
 
-Custom select triggers must use `display: inline-flex` with `white-space: nowrap` to keep text and chevron icons on the same row.
+Custom select triggers should use `display: inline-flex` with `white-space: nowrap` to keep text and chevron icons aligned on one row.
 
 
 ## Iconography

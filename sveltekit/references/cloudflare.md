@@ -4,11 +4,14 @@
 
 ```typescript
 // hooks.server.ts
+import { error, type Handle } from '@sveltejs/kit';
+
 export const handle: Handle = async ({ event, resolve }) => {
   const db = event.platform?.env?.DB;
-  
+
   if (!db) {
-    return resolve(event);
+    // Fail closed — never return resolve(event) and silently bypass auth
+    throw error(500, 'Database binding unavailable');
   }
   // ...
 };

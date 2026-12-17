@@ -13,7 +13,7 @@ Lint finds drift and fixes the mechanical part. Compact reshapes pages when the 
    - **Stale claims:** a claim a newer source has superseded.
    - **Missing pages and links:** a subject several pages mention that has no page of its own; pages that discuss each other without linking; pages nothing links to.
    - **Attribution drift:** a proposal, brainstorm or external reference stated as if the owner decided it; a brainstormed name used as settled; pushback deleted or detached from its idea.
-   - **Noise:** `*(synthesis)*` tags, boilerplate disclaimers, per-bullet citations where one lead-in would do, Markdown that won't render where the owner reads the wiki.
+   - **Noise:** boilerplate disclaimers, per-bullet citations where one lead-in would do, Markdown that won't render where the owner reads the wiki.
 
    Done when every page has been read against every check.
 
@@ -27,7 +27,7 @@ Lint finds drift and fixes the mechanical part. Compact reshapes pages when the 
 - **Promote a cluster** of pages on one subject into an area folder with its own `README.md` once the root index gets hard to scan. Point `wiki/README.md` at the area's README instead of its pages, in the same change.
 - **Ask the owner** before deleting ideas or pruning brainstorms they haven't adopted; they may still be mining them.
 
-Done when `lint.py` prints `clean` after the reshape.
+Done when any deleted brainstorms have owner approval and `lint.py` prints `clean` after the reshape.
 
 ## Commit
 
