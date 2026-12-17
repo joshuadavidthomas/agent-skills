@@ -1,6 +1,6 @@
 ---
 name: writing-error-messages
-description: Use when writing, reviewing, or rewriting user-facing error messages, validation messages, form errors, empty/error states, auth errors, failure notifications, retry/support copy, CLI errors, or API errors humans will read. Helps make errors specific, actionable, non-blaming, accessible, and safe without leaking sensitive details.
+description: Error message copy for UI failures, form validation, auth/recovery flows, empty states, and CLI/API errors humans read. Use when writing, auditing, or rewriting user-facing error copy.
 ---
 
 # Writing Error Messages

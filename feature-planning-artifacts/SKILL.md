@@ -1,6 +1,7 @@
 ---
 name: feature-planning-artifacts
-description: "Use when creating or iterating staged planning artifacts for a complex feature: design discussion, structure outline, final executor plan, or supporting research/research questions. Also use when designing before coding, breaking work into vertical slices, or deepening a high-value roadmap item, NNN improve plan, architecture candidate, or HumanLayer-style task."
+description: Run one gated stage of a HumanLayer-style feature planning bundle (research, design discussion, structure outline, or final plan) and stop for review.
+disable-model-invocation: true
 ---
 
 # Feature Planning Artifacts

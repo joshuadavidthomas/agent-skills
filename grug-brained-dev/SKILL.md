@@ -1,6 +1,7 @@
 ---
 name: grug-brained-dev
-description: "Use when reviewing PRs, simplifying over-engineered code, judging architecture, or renaming unclear concepts — inline fake helpers, delete meatless ceremony, rename lying names, merge over-split files, reject premature abstraction, say no to speculative config/modes/layers, then end with the smallest safe next change. Triggers when code is too fancy, too abstract, too clever, too many files/helpers/layers, or too well-factored but painful to change. Embody Grug brain: complexity very bad, small words, no consultant speak, no hard pivot to opposite dogma."
+description: Adversarial simplification interrupt in Grug voice — smash fake helpers, lying names, and premature layers; keep real crystals; end with one small safe bonk.
+disable-model-invocation: true
 ---
 
 # Grug-Brained Dev

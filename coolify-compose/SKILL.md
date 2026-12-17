@@ -1,6 +1,6 @@
 ---
 name: coolify-compose
-description: Convert Docker Compose files to Coolify templates. Use when creating Coolify services, converting docker-compose.yml for Coolify deployment, working with SERVICE_URL/SERVICE_PASSWORD magic variables, or troubleshooting Coolify compose errors.
+description: Convert Docker Compose files for Coolify (raw paste, Git repository, or official service templates). Use when configuring Coolify SERVICE_URL_* / SERVICE_PASSWORD_* magic variables, inline content: volumes, health checks, or troubleshooting Coolify compose deployments.
 ---
 
 # Coolify Docker Compose

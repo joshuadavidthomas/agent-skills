@@ -1,6 +1,7 @@
 ---
 name: frontend-design-principles
-description: Use when building or reviewing frontend UI — dashboards, admin panels, landing pages, marketing sites, web apps. Drives domain-specific design decisions (typography, color world, layout, CSS token naming, depth and spacing systems) instead of generic AI defaults; routes to app.md (product/data UIs) or marketing.md (public/creative pages) by context.
+description: Establish domain-specific visual design direction (typography, color world, layout, tokens, spacing) for greenfield web apps, dashboards, or marketing sites.
+disable-model-invocation: true
 ---
 
 # Frontend Design Principles

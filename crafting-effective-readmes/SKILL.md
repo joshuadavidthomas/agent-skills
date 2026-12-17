@@ -1,6 +1,6 @@
 ---
 name: crafting-effective-readmes
-description: Use when writing or improving README files. Not all READMEs are the same — provides templates and guidance matched to your audience and project type.
+description: Human-facing README creation, updates, and accuracy audits across open-source, personal, internal, and config repositories. Use when writing, extending, updating, or reviewing a README.md.
 ---
 
 # Crafting Effective READMEs

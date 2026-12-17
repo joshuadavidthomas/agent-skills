@@ -1,6 +1,7 @@
 ---
 name: reducing-entropy
-description: Use when evaluating designs, reviewing code, or refactoring - measures success by total code in the final codebase, not effort to get there. Bias toward deletion.
+description: Adversarial deletion-biased design and refactor pass — minimize total code in the end state.
+disable-model-invocation: true
 ---
 
 # Reducing Entropy

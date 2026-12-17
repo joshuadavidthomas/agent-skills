@@ -1,6 +1,7 @@
 ---
 name: strategic-roadmap
-description: Use when a user asks “what should I work on in this repo?”, “what’s worth doing next?”, repo audit, tech-debt priorities, architecture priorities, old-plan reconciliation, or repo-grounded opportunity discovery. Produces .agents/ROADMAP.md with generated opportunities, user-seeded ideas, Now/Next/Later sequencing, rejected/not-now items, and next-artifact recommendations. Not for standard product/release roadmaps; if multiple repos are requested, create one roadmap per repo.
+description: Run an audit-shaped, repo-grounded opportunity discovery pass and write .agents/ROADMAP.md.
+disable-model-invocation: true
 ---
 
 # Strategic Roadmap

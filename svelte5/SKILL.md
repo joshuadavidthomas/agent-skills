@@ -1,16 +1,11 @@
 ---
 name: svelte5
 description: >
-  Reviews Svelte components for idiomatic patterns, identifies anti-patterns carried over
-  from React/Vue/Svelte 4, and suggests Svelte 5 refactorings. Use when writing or reviewing
-  Svelte components, asking "is this idiomatic", "Svelte way", doing Svelte 5 migration, or
-  encountering smells like: effect assigns state, prop copied to $state, global store by
-  default, $bindable everywhere, clickable div, createEventDispatcher, export let, on:click,
-  slot-shaped APIs, lifecycle-driven code, imperative DOM wiring, immutable-update ceremony,
-  context value replacement, shadcn-svelte form structure, Field.* components, bits-ui form
-  controls, or component APIs that hide ownership. This is the general-purpose entry point
-  for Svelte component review; delegates to sveltekit for routes/load/actions/server concerns
-  and to focused references for details.
+  Write, review, or migrate Svelte 5 components using idiomatic runes, ownership,
+  and semantic HTML. Use when authoring or reviewing .svelte/.svelte.ts files,
+  migrating Svelte 4 (export let, on:, <slot>, createEventDispatcher), or
+  refactoring React/Vue-style effects, prop mirroring, stores, bindings, snippets,
+  or shadcn-svelte Field.* forms.
 ---
 
 # Think in Svelte 5

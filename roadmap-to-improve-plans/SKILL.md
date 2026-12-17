@@ -1,6 +1,7 @@
 ---
 name: roadmap-to-improve-plans
-description: Use when turning a roadmap, repo priorities, architecture priorities, chosen opportunities, accepted feature outlines/plans, or “roadmap to plans” request into grouped improvement plan batches for future executors. Writes README.md indexes, 001-*.md/NNN-style plans, optional memo-*.md files, verification gates, drift checks, STOP conditions, rejected approaches, and executor handoff notes.
+description: Turn selected .agents/ROADMAP.md items or accepted feature slices into a grouped NNN improvement plan batch.
+disable-model-invocation: true
 ---
 
 # Roadmap to Improve Plans
