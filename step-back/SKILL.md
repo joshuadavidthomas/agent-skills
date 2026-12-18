@@ -9,7 +9,7 @@ disable-model-invocation: true
 Stop. Don't change anything, and don't apologize.
 
 Diagnose where we are from first principles:
-- **Goal & blast radius:** State what we are actually solving and what is genuinely exposed — separate load-bearing obligations from in-flight work.
+- **Real goal & blast radius:** Zoom out past the current task or PR to what we're actually trying to ship — check whether this work is even on the critical path to it, and separate load-bearing obligations from in-flight work.
 - **Accidental complexity:** Call out any XY problem, sunk-cost momentum, speculative generality (YAGNI), vestigial compatibility, unverified constraints, or tautological checks.
 - **Chesterton's Fence:** Understand why a fence stands before tearing it down, tear down any whose reason is gone, and notice when you're building one across an empty road.
 - **Direct path:** Name the simplest solution from today's facts and what actually breaks if we drop the rest.
