@@ -203,6 +203,10 @@ Includes:
 
 Create, synthesize, test, debug, review, and refine agent skills. Uses a job-selection table to route agents to the right workflow, covers high-signal descriptions, progressive disclosure, source-backed synthesis, provenance, activation testing, and failure-driven refinement.
 
+### [step-back](./step-back/)
+
+User-invoked (`/step-back`) circuit breaker for stopping mid-session when work is drifting into accidental complexity, XY problems, speculative generality, or uncalibrated caution. Read-only first-principles check on goal, blast radius, Chesterton's Fence, and the simplest direct path — with an optional `outside`/`fresh`/`<model>` cold read from a fresh frontier model.
+
 ### [svelte5](./svelte5/)
 
 Svelte 5 guidance covering runes (`$state`, `$derived`, `$effect`, `$props`, `$bindable`), class-based state patterns, context API usage, and Svelte 4→5 migration defaults.

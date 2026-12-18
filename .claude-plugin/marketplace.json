@@ -134,6 +134,13 @@
       "strict": false
     },
     {
+      "name": "step-back",
+      "source": "./",
+      "description": "User-invoked circuit breaker to spot accidental complexity, XY problems, and uncalibrated caution",
+      "skills": "./step-back",
+      "strict": false
+    },
+    {
       "name": "strategic-roadmap",
       "source": "./",
       "description": "Run an audit-shaped repo opportunity discovery pass into .agents/ROADMAP.md",
