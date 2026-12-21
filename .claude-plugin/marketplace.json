@@ -134,6 +134,13 @@
       "strict": false
     },
     {
+      "name": "statler-and-waldorf",
+      "source": "./",
+      "description": "User-invoked dual cross-provider cold read to puncture sycophancy, verify claims against primary evidence, and surface blind spots",
+      "skills": "./statler-and-waldorf",
+      "strict": false
+    },
+    {
       "name": "step-back",
       "source": "./",
       "description": "User-invoked circuit breaker to spot accidental complexity, XY problems, and uncalibrated caution",

@@ -203,6 +203,10 @@ Includes:
 
 Create, synthesize, test, debug, review, and refine agent skills. Uses a job-selection table to route agents to the right workflow, covers high-signal descriptions, progressive disclosure, source-backed synthesis, provenance, activation testing, and failure-driven refinement.
 
+### [statler-and-waldorf](./statler-and-waldorf/)
+
+User-invoked (`/statler-and-waldorf`) dual cross-provider steelman check for when a plan, strategy, or pitch starts sounding too smooth. Dispatches two fresh, read-only frontier models from different families at high effort with an identical neutral brief, requires direct evidence verification, and synthesizes convergence, divergence, punctured assumptions, and blind spots.
+
 ### [step-back](./step-back/)
 
 User-invoked (`/step-back`) circuit breaker for stopping mid-session when work is drifting into accidental complexity, XY problems, speculative generality, or uncalibrated caution. Read-only first-principles check on goal, blast radius, Chesterton's Fence, and the simplest direct path — with an optional `outside`/`fresh`/`<model>` cold read from a fresh frontier model.
