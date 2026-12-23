@@ -29,45 +29,10 @@
       "strict": false
     },
     {
-      "name": "feature-planning-artifacts",
-      "source": "./",
-      "description": "Run one gated stage of a HumanLayer-style feature planning bundle",
-      "skills": "./feature-planning-artifacts",
-      "strict": false
-    },
-    {
-      "name": "frontend-design-principles",
-      "source": "./",
-      "description": "Establish domain-specific visual design direction for greenfield UIs",
-      "skills": "./frontend-design-principles",
-      "strict": false
-    },
-    {
       "name": "grug-brained-dev",
       "source": "./",
       "description": "Adversarial simplification interrupt in Grug voice against complexity demons",
       "skills": "./grug-brained-dev",
-      "strict": false
-    },
-    {
-      "name": "html-artifacts",
-      "source": "./",
-      "description": "Generate self-contained offline HTML explainers, PR walkthroughs, and slide decks",
-      "skills": "./html-artifacts",
-      "strict": false
-    },
-    {
-      "name": "improve",
-      "source": "./",
-      "description": "Read-only senior-advisor codebase audit handing high-leverage findings to writing-plans",
-      "skills": "./improve",
-      "strict": false
-    },
-    {
-      "name": "improving-prompts",
-      "source": "./",
-      "description": "Diagnose failing behavior and tighten CLAUDE.md, AGENTS.md, and prompts",
-      "skills": "./improving-prompts",
       "strict": false
     },
     {
@@ -92,27 +57,6 @@
       "strict": false
     },
     {
-      "name": "researching-codebases",
-      "source": "./",
-      "description": "Coordinate subagents for multi-file codebase research and .research/ notes",
-      "skills": "./researching-codebases",
-      "strict": false
-    },
-    {
-      "name": "roadmap",
-      "source": "./",
-      "description": "Build evidence-backed Now/Next/Later software and product roadmaps",
-      "skills": "./roadmap",
-      "strict": false
-    },
-    {
-      "name": "roadmap-to-improve-plans",
-      "source": "./",
-      "description": "Turn selected roadmap opportunities into grouped NNN improvement plan batches",
-      "skills": "./roadmap-to-improve-plans",
-      "strict": false
-    },
-    {
       "name": "rust",
       "source": "./",
       "description": "Idiomatic Rust API design and implementation guidance",
@@ -124,13 +68,6 @@
       "source": "./",
       "description": "Salsa incremental computation guidance for Rust systems",
       "skills": "./salsa",
-      "strict": false
-    },
-    {
-      "name": "skill-authoring",
-      "source": "./",
-      "description": "Create, synthesize, review, test, debug, and refine agent skills",
-      "skills": "./skill-authoring",
       "strict": false
     },
     {
@@ -148,13 +85,6 @@
       "strict": false
     },
     {
-      "name": "strategic-roadmap",
-      "source": "./",
-      "description": "Run an audit-shaped repo opportunity discovery pass into .agents/ROADMAP.md",
-      "skills": "./strategic-roadmap",
-      "strict": false
-    },
-    {
       "name": "svelte5",
       "source": "./",
       "description": "Svelte 5 runes, component patterns, and migration guidance",
@@ -166,13 +96,6 @@
       "source": "./",
       "description": "SvelteKit routing, data loading, forms, auth, SSR, and remote functions",
       "skills": "./sveltekit",
-      "strict": false
-    },
-    {
-      "name": "writing-cli-skills",
-      "source": "./",
-      "description": "Guide for authoring and reviewing CLI tool wrapper skills",
-      "skills": "./writing-cli-skills",
       "strict": false
     },
     {
@@ -201,13 +124,6 @@
       "source": "./",
       "description": "Prose rules for explanations, summaries, reports, PRs, and other human-facing writing",
       "skills": "./writing-for-humans",
-      "strict": false
-    },
-    {
-      "name": "writing-plans",
-      "source": "./",
-      "description": "Write self-contained, PR-sized implementation plans for a fresh executor",
-      "skills": "./writing-plans",
       "strict": false
     },
     {

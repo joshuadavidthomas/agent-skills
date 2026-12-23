@@ -22,7 +22,7 @@ Install from the plugin marketplace:
 /plugin marketplace add joshuadavidthomas/agent-skills
 ```
 
-Install an individual skill plugin (recommended). Plugin names match skill directory names (for example `sveltekit`, `skill-authoring`, `writing-cli-skills`):
+Install an individual skill plugin (recommended). Plugin names match skill directory names (for example `sveltekit`, `step-back`, `writing-for-humans`):
 
 ```bash
 /plugin install reducing-entropy@joshthomas-agent-skills
@@ -115,14 +115,6 @@ Convert Docker Compose files to Coolify templates for both raw-compose and repos
 
 User-invoked (`/english-please`) corrective for unpacking dense, over-compressed explanations after a long or multi-subagent run: one idea per sentence, re-anchor coined terms, plain sentences over notation, restate reasoning the reader never saw. [writing-for-humans](./writing-for-humans/) is the full human-prose doctrine.
 
-### [frontend-design-principles](./frontend-design-principles/)
-
-Design-focused frontend skill for producing intentional, non-generic interfaces. Includes required discovery gates, signature-definition workflow, and self-review checks before presenting UI output.
-
-### [html-artifacts](./html-artifacts/)
-
-Generate grounded, self-contained HTML explanations for codebases, features, PRs and diffs, implementation recaps, investigations, data, causal mechanisms, and presentations. Defaults to an offline visual document with purposeful interaction, source evidence, responsive and print behavior, accessibility, and browser validation—not a generic miniature website.
-
 ### [grug-brained-dev](./grug-brained-dev/)
 
 Cognitive interrupt skill for code that looks clean but feels painful to change: too fancy, too abstract, too many files, too many helpers, too many layers, or too well-factored into the wrong boxes. Grug fights complexity demon by forcing big brain AI into smol brain posture: what thing, thing do what, where meat, why five caves?
@@ -149,34 +141,6 @@ Rust guidance for idiomatic API design and implementation across ownership, erro
 
 Salsa guidance for building incremental Rust systems: databases, tracked functions, input/tracked/interned structs, query pipelines, accumulators, cancellation, LSP integration, memory management, cycles, durability, and production architecture.
 
-### [roadmap](./roadmap/)
-
-Build evidence-backed software/product roadmaps from repo state, tickets, ideas, audit findings, design docs, and user goals. Gives a high-level view of what's coming up, sequences work into Now/Next/Later, explains dependencies and tradeoffs, avoids fake dates, and routes each item to the next artifact owner (`brainstorm`, `questions`/`research`, `design-discussion`, `writing-plans`, or a user decision).
-
-Defaults roadmap items to outcomes/capabilities/features, using epics, milestones, and phases only when they clarify sequencing or match project vocabulary. Writes the canonical project artifact as root `ROADMAP.md`, using `docs/roadmaps/` only for scoped or alternate roadmaps, and stays above PR-level implementation planning.
-
-### [strategic-roadmap](./strategic-roadmap/)
-
-Generate and sequence high-leverage work inside one repository from user seed ideas, repo mining, old plans, branches/bookmarks, and architecture scans. Produces a strategic roadmap with generated opportunities, Now/Next/Later sequencing, architecture/deepening candidates, success criteria, rejected/not-now items, and next-artifact recommendations. Use this for repo-grounded opportunity discovery before plan banks or feature planning artifacts.
-
-### [roadmap-to-improve-plans](./roadmap-to-improve-plans/)
-
-Turn selected roadmap opportunities or accepted feature slices into grouped NNN-style improvement plan batches. Writes effort indexes, numbered plans, optional memos, verification gates, evals/regression checks, autonomy boundaries, drift checks, STOP conditions, rejected approaches, and executor handoff notes for this pipeline.
-
-### [feature-planning-artifacts](./feature-planning-artifacts/)
-
-Deepen a high-value feature, architecture candidate, or NNN plan into a feature planning bundle: README index, gated design discussion, structure outline, optional research, and final executor plan with success criteria, evals, and autonomy boundaries.
-
-### [improve](./improve/)
-
-Survey a codebase as a senior advisor — strictly read-only — and turn the highest-value findings into implementation plans for other agents to execute. Four phases: recon (including the project's domain docs and ADRs), parallel category audits from a playbook, vetting every finding against the actual code, then handing the selected findings to the [writing-plans](./writing-plans/) skill for the plan artifacts.
-
-Supports effort levels (`quick`/`standard`/`deep`), single-category focus, branch-scoped audits, and a roadmap/direction mode. Findings are evidence-backed (`file:line`), ordered by leverage, and "not worth doing" is a recorded verdict.
-
-### [improving-prompts](./improving-prompts/)
-
-Apply documented Anthropic best practices to `CLAUDE.md`, `AGENTS.md`, and custom prompts. Diagnoses a concrete failing behavior before proposing edits.
-
 ### [reducing-entropy](./reducing-entropy/)
 
 Helps you evaluate designs, review code, and refactor with a bias toward deletion. The core question: "What does the codebase look like *after*?"
@@ -184,24 +148,6 @@ Helps you evaluate designs, review code, and refactor with a bias toward deletio
 Uses a "Three Questions" framework: What's the smallest codebase that solves this? Does the change result in less total code? What can we delete?
 
 Includes "mindsets" with references of ideas and writings from Rich Hickey (simplicity vs. ease), Simon Willison (PAGNI—what's expensive to add later), and data-oriented design principles. Loads at least one mindset before starting.
-
-### [researching-codebases](./researching-codebases/)
-
-Coordinate parallel sub-agents to answer complex codebase questions that span multiple files or require tracing through code. Supports checking existing research before starting new investigations.
-
-Includes:
-
-- Agent definitions for code-locator (fast/cheap), code-analyzer (thorough), code-pattern-finder, and web-searcher
-- Agent selection guide with cost/performance tradeoffs
-- Scripts for managing research memory in `.research/` or `~/.research/`: list, search, read, promote
-- Output format specification for research documents
-
-> [!NOTE]
-> Requires installing agent definitions to your CLI tool. See the [agents README](researching-codebases/agents/README.md).
-
-### [skill-authoring](./skill-authoring/)
-
-Create, synthesize, test, debug, review, and refine agent skills. Uses a job-selection table to route agents to the right workflow, covers high-signal descriptions, progressive disclosure, source-backed synthesis, provenance, activation testing, and failure-driven refinement.
 
 ### [statler-and-waldorf](./statler-and-waldorf/)
 
@@ -237,16 +183,6 @@ Write and review human-facing software error messages: UI failures, form validat
 
 Focuses on making errors specific, actionable, non-blaming, accessible, and safe. Includes the important security exception for authentication and recovery flows, where generic messages may be required to avoid account enumeration.
 
-### [writing-cli-skills](./writing-cli-skills/)
-
-Guide for building high-quality skills around CLI tools. Emphasizes hands-on tool usage, practical command organization, progressive disclosure, and review checklists.
-
-### [writing-plans](./writing-plans/)
-
-Write self-contained implementation plan files that a fresh, possibly weaker executor can run without the author's context. Splits decided work into PR-sized, independently-landable plans — intent-based (sketches over implementations), with verification gates, STOP conditions, drift checks, and maintenance notes.
-
-Includes templates for individual plans, the effort-level index (status table, dependency notes, bounded reconciliation log), and design-fork memos — the round-trip where an executor hits an unanticipated fork, hands back a description of the state and desired outcome, and the planner answers with a researched, evidence-backed verdict.
-
 ## Acknowledgements
 
 This collection includes and adapts work from several sources.
@@ -261,29 +197,9 @@ README guidance draws on:
 
 Diátaxis reference content is derived from the [Diátaxis documentation framework](https://diataxis.fr/) ([repo](https://github.com/evildmp/diataxis-documentation-framework)) by [Daniele Procida](https://vurt.eu) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
 
-### frontend-design-principles
-
-Adapted from:
-
-- The [frontend-design](https://github.com/anthropics/skills/tree/main/frontend-design) skill in [anthropics/skills](https://github.com/anthropics/skills) (Apache 2.0)
-- [Dammyjay93/interface-design](https://github.com/Dammyjay93/interface-design) (MIT, Damola Akinleye)
-- [Teaching Claude to Design Better: Improving Anthropic's Frontend Design Skill](https://www.justinwetch.com/blog/improvingclaudefrontend) ([relevant PR](https://github.com/anthropics/skills/pull/210)) by Justin Wetch
-
-### html-artifacts
-
-Synthesizes Anthropic's Artifact documentation and example skills; Thariq Shihipar's “The unreasonable effectiveness of HTML” and example gallery; Matt Pocock's HTML architecture report guidance; writings by Bret Victor, Distill, C4, GOV.UK, Datawrapper, and The Pudding; WCAG and MDN accessibility guidance; and open-source work from `visual-explainer`, `visualise`, SocratiCode, and Microsoft's `a11y-llm-eval`. See [`html-artifacts/references/research-basis.md`](html-artifacts/references/research-basis.md) for source-level notes and caveats.
-
 ### grug-brained-dev
 
 Inspired by [The Grug Brained Developer](https://grugbrain.dev/), a funny-looking but painfully useful guide to fighting complexity demons with smol brain humility, plain names, saying no, delayed factoring, real cut points, small refactors, and suspicion of premature abstraction. This adaptation aims to make coding agents inhabit the Grug posture, not just summarize the article.
-
-### improve
-
-Adapts the advisor workflow and audit playbook from [shadcn's `improve` skill](https://github.com/shadcn/improve) (MIT), with the domain-docs/ADR awareness and module-depth framing (deletion test, shallow vs. deep modules) of Matt Pocock's `improve-codebase-architecture`. The depth vocabulary traces to John Ousterhout's *A Philosophy of Software Design*.
-
-### improving-prompts
-
-Includes best practices from [Anthropic's Claude documentation](https://docs.anthropic.com).
 
 ### jj
 
@@ -345,25 +261,6 @@ References code and patterns from:
 - [stc](https://github.com/dudykr/stc) (Apache-2.0)
 - [ty](https://github.com/astral-sh/ty) / [Ruff monorepo](https://github.com/astral-sh/ruff) (MIT)
 
-### researching-codebases
-
-Adapted from the [commands and agents](https://github.com/humanlayer/humanlayer/tree/main/.claude) in HumanLayer (Apache 2.0).
-
-### skill-authoring
-
-Synthesizes skill-authoring guidance from:
-
-- [Agent Skills specification](https://agentskills.io/specification) and docs
-- [anthropics/skills](https://github.com/anthropics/skills) `skill-creator` (Apache 2.0)
-- [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) `create-agent-skills`
-- [obra/superpowers](https://github.com/obra/superpowers) `writing-skills`
-- [pproenca/dot-skills](https://github.com/pproenca/dot-skills) `skill-authoring`
-- [pytorch/pytorch](https://github.com/pytorch/pytorch) `.claude/skills/skill-writer`
-- [getsentry/skills](https://github.com/getsentry/skills) `skill-writer` (Apache 2.0)
-- David Cramer's [Skill Synthesis](https://cra.mr/skill-synthesis)
-
-See [`skill-authoring/README.md`](skill-authoring/README.md) for the detailed source inventory and synthesis decisions.
-
 ### svelte5 and sveltekit
 
 Reference and guidance adapted from:
@@ -380,10 +277,6 @@ Built on George Orwell's ["Politics and the English Language"](https://www.orwel
 ### writing-error-messages
 
 Synthesizes product writing and UX guidance from [Wix UX](https://wix-ux.com/when-life-gives-you-lemons-write-better-error-messages-46c5223e1a2f), [GOV.UK Design System](https://design-system.service.gov.uk/components/error-message/), [Nielsen Norman Group](https://www.nngroup.com/articles/error-message-guidelines/), [Atlassian Design](https://atlassian.design/content/designing-messages/writing-error-messages), [Microsoft Learn](https://learn.microsoft.com/en-us/windows/apps/design/style/writing-style), [Shopify Polaris](https://polaris.shopify.com/content/error-messages), and [OWASP Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet).
-
-### writing-plans
-
-Adapts the handoff plan template and advisor-for-a-cheaper-executor framing from [shadcn's `improve` skill](https://github.com/shadcn/improve) (MIT), with inspiration from [obra/superpowers](https://github.com/obra/superpowers) `writing-plans` and the planning stages of HumanLayer's research/plan/implement workflow.
 
 ## License
 
