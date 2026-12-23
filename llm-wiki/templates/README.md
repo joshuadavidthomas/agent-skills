@@ -1,8 +1,8 @@
 # <Project> wiki
 
-<Project>'s wiki: <what it covers>, plus the sources behind it. Editing conventions live in [AGENTS.md](AGENTS.md).
+<Project>'s wiki: <what it covers>, plus the sources behind it. Agent config lives in [AGENTS.md](AGENTS.md).
 
-<As-built pages, linked> track <the project> as the code stands today. [<Plan page>](<plan>.md) tracks what to build next. Everything else holds exploration, ideas and references.
+<As-built pages, linked> track <Project> as built. [<Plan page>](<plan>.md) tracks what to build next. Everything else holds exploration, ideas, and references.
 
 ## Whole project
 

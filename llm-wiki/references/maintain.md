@@ -7,17 +7,17 @@ Lint finds drift and fixes the mechanical part. Compact reshapes pages when the 
 1. **Run the script:** `python3 <skill>/scripts/lint.py wiki`. It reports broken links and anchors, raw files no source page links to, and pages missing from their folder's README. Fix each finding; for an unlinked raw file, link it from its source page, or ingest it if it never was. Done when it prints `clean`.
 
 2. **Read for the drift a script can't see,** across every page outside `raw/`:
-   - **Stale index lines:** an area README's one-liner that no longer describes its page.
-   - **As-built drift:** an as-built page, or a page's **In … today** section summarizing what's built, that disagrees with the code. Check each claim against the code it names.
-   - **Untracked contradictions:** tensions between pages missing from `open-questions.md`, and settled questions still listed there.
+   - **Stale index lines:** an area or root README one-liner that no longer describes its page.
+   - **As-built drift:** an as-built page, or a page's `In … today` section summarizing what's built, that disagrees with the code. Check each claim against the code it names.
+   - **Untracked questions and contradictions:** `Tensions`, `Open` items, or un-adopted placeholder names missing from `open-questions.md`, and settled items still listed there.
    - **Stale claims:** a claim a newer source has superseded.
    - **Missing pages and links:** a subject several pages mention that has no page of its own; pages that discuss each other without linking; pages nothing links to.
-   - **Attribution drift:** a proposal, brainstorm or external reference stated as if the owner decided it; a brainstormed name used as settled; pushback deleted or detached from its idea.
-   - **Noise:** boilerplate disclaimers, per-bullet citations where one lead-in would do, Markdown that won't render where the owner reads the wiki.
+   - **Attribution drift:** a proposal, brainstorm, or external reference stated as if the owner decided it; a brainstormed name used as settled; pushback deleted or detached from its idea.
+   - **Noise:** pages repeating their README one-liner, meta-tags, boilerplate disclaimers, per-bullet citations where one lead-in would do, Markdown that won't render where the owner reads the wiki.
 
    Done when every page has been read against every check.
 
-3. **Fix and report.** Fix stale index lines, missing links, formatting and noise directly. Put substantive contradictions, and any question about what the owner decided, in your report to the owner rather than settling them yourself. Add to the report the questions worth investigating and the sources worth finding that the pass turned up. Done when every finding is fixed or in that report.
+3. **Fix and report.** Fix stale index lines, missing links, formatting, and noise directly. Put substantive contradictions, and any question about what the owner decided, in your report to the owner rather than settling them yourself. Add to the report the questions worth investigating and the sources worth finding that the pass turned up. Done when every finding is fixed or in that report.
 
 ## Compact
 
@@ -31,4 +31,4 @@ Done when any deleted brainstorms have owner approval and `lint.py` prints `clea
 
 ## Commit
 
-One commit per pass (if the owner commits by hand, give them the message), subject `wiki: lint <summary>` or `wiki: compact <what>`, with a body naming what moved or changed and why.
+One commit per pass: subject `wiki: lint <summary>` or `wiki: compact <what>`, body naming what moved or changed and why.
