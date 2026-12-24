@@ -1,6 +1,6 @@
 ---
 name: coolify-compose
-description: Convert Docker Compose files for Coolify (raw paste, Git repository, or official service templates). Use when configuring Coolify SERVICE_URL_* / SERVICE_PASSWORD_* magic variables, inline content: volumes, health checks, or troubleshooting Coolify compose deployments.
+description: 'Convert Docker Compose files for Coolify (raw paste, Git repository, or official service templates). Use when configuring Coolify SERVICE_URL_* / SERVICE_PASSWORD_* magic variables, inline content: volumes, health checks, or troubleshooting Coolify compose deployments.'
 ---
 
 # Coolify Docker Compose
