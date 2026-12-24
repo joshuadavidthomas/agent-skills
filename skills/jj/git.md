@@ -6,7 +6,6 @@ How jj relates to Git — the colocated repo model, concept mapping, when to use
 
 For full references, see:
 - [references/git-to-jj.md](references/git-to-jj.md) — Complete command translation table
-- [references/git-experts.md](references/git-experts.md) — Why jj improves on Git workflows
 - [references/git-compatibility.md](references/git-compatibility.md) — Feature support matrix and colocated repo details
 
 ## The Big Picture

@@ -14,7 +14,6 @@ A consolidated skill for [Jujutsu (jj)](https://github.com/jj-vcs/jj), a Git-com
 ## References
 
 - `references/git-to-jj.md` — Git-to-jj command mapping table
-- `references/git-experts.md` — Why jj improves on Git for power users
 - `references/command-gotchas.md` — Flag semantics, quoting, deprecated flags
 - `references/revsets.md` — Complete revset language spec
 - `references/filesets.md` — Complete fileset language spec
@@ -24,7 +23,6 @@ A consolidated skill for [Jujutsu (jj)](https://github.com/jj-vcs/jj), a Git-com
 - `references/git-compatibility.md` — Git interop and colocated repos
 - `references/conflicts.md` — Conflict handling and marker formats
 - `references/divergence.md` — Divergent changes guide
-- `references/config-reference.md` — Full configuration reference
 - `references/parallel-agents.md` — Parallel agent setup guide
 
 ## Attribution & License
