@@ -16,31 +16,16 @@ A collection of skills for agentic LLM tools, following the [Agent Skills specif
 
 #### Claude Code
 
-Install from the plugin marketplace:
+Clone this repo and symlink the skills you want:
 
 ```bash
-/plugin marketplace add joshuadavidthomas/agent-skills
+git clone https://github.com/joshuadavidthomas/agent-skills.git
+cd agent-skills
+mkdir -p ~/.claude/skills
+ln -s "$PWD/skills/reducing-entropy" ~/.claude/skills/reducing-entropy
 ```
 
-Install an individual skill plugin (recommended). Plugin names match skill directory names (for example `sveltekit`, `step-back`, `writing-for-humans`):
-
-```bash
-/plugin install reducing-entropy@joshthomas-agent-skills
-```
-
-Or install the bundle with all skills:
-
-```bash
-/plugin install all@joshthomas-agent-skills
-```
-
-CLI equivalent:
-
-```bash
-claude plugin install reducing-entropy@joshthomas-agent-skills --scope project
-```
-
-Requires Claude Code v1.0.33 or later.
+Use `.claude/skills` inside a project instead to install for that project only.
 
 #### OpenCode
 
@@ -51,7 +36,7 @@ Clone this repo and symlink the skills you want:
 git clone https://github.com/joshuadavidthomas/agent-skills.git
 cd agent-skills
 mkdir -p ~/.config/opencode/skills
-ln -s "$PWD/reducing-entropy" ~/.config/opencode/skills/reducing-entropy
+ln -s "$PWD/skills/reducing-entropy" ~/.config/opencode/skills/reducing-entropy
 ```
 
 OpenCode also discovers skills from `.opencode/skills`, `.claude/skills`, and `.agents/skills` in your project.
@@ -103,45 +88,45 @@ or reference it by name when relevant to your task.
 
 ## Skills
 
-### [coding-standards](./coding-standards/)
+### [coding-standards](./skills/coding-standards/)
 
 Language-agnostic coding standards for design-level code review and implementation judgment. Covers domain modeling, state, modules, boundaries, effects, error handling, verification, complexity, and maintainability.
 
-### [coolify-compose](./coolify-compose/)
+### [coolify-compose](./skills/coolify-compose/)
 
 Convert Docker Compose files to Coolify templates for both raw-compose and repository deployment modes. Covers Coolify magic variables (`SERVICE_URL_*`, `SERVICE_PASSWORD_*`), health checks, and common conversion/troubleshooting patterns.
 
-### [english-please](./english-please/)
+### [english-please](./skills/english-please/)
 
-User-invoked (`/english-please`) corrective for unpacking dense, over-compressed explanations after a long or multi-subagent run: one idea per sentence, re-anchor coined terms, plain sentences over notation, restate reasoning the reader never saw. [writing-for-humans](./writing-for-humans/) is the full human-prose doctrine.
+User-invoked (`/english-please`) corrective for unpacking dense, over-compressed explanations after a long or multi-subagent run: one idea per sentence, re-anchor coined terms, plain sentences over notation, restate reasoning the reader never saw. [writing-for-humans](./skills/writing-for-humans/) is the full human-prose doctrine.
 
-### [grug-brained-dev](./grug-brained-dev/)
+### [grug-brained-dev](./skills/grug-brained-dev/)
 
 Cognitive interrupt skill for code that looks clean but feels painful to change: too fancy, too abstract, too many files, too many helpers, too many layers, or too well-factored into the wrong boxes. Grug fights complexity demon by forcing big brain AI into smol brain posture: what thing, thing do what, where meat, why five caves?
 
 Uses Grug voice, no-hard-pivot rules, cave-painting names, helper-rent tests, future-rock checks, Chesterton's Fence, locality of behavior, real-seam testing, and near-shore refactoring to turn smart-looking architecture into boring code that tells the truth.
 
-### [jj](./jj/)
+### [jj](./skills/jj/)
 
 Jujutsu (jj) version control for Git-compatible repos. Covers the mental model (working copy as commit, change IDs, mutable history), agent-specific rules (always `-m`, no interactive commands), daily workflows, and progressive deep dives into revsets/filesets/templates, bookmarks and sharing, history rewriting, workspaces for parallel agents, and configuration.
 
 Includes 13 reference files covering Git-to-jj command mapping, revset/fileset/template language specs, bookmark management, GitHub workflows, conflict handling, and more.
 
-### [llm-wiki](./llm-wiki/)
+### [llm-wiki](./skills/llm-wiki/)
 
 Keep a project wiki that agents maintain and one owner reads: sources saved verbatim in `raw/`, one summary page per source in `sources/`, and topic pages that keep the owner's decisions apart from proposals and agent brainstorms. As-built pages change in the same commit as the code they describe; the git log is the wiki's change log.
 
 Covers four operations: setting a wiki up from templates, ingesting a source, answering from the wiki and filing answers back, and linting or compacting pages. Includes a dependency-free lint script for broken links and anchors, unlinked raw files, and stale indexes.
 
-### [rust](./rust/)
+### [rust](./skills/rust/)
 
 Rust guidance for idiomatic API design and implementation across ownership, errors, traits, type design, async/Tokio, atomics, unsafe, macros, testing, performance, serde, interop, and project structure.
 
-### [salsa](./salsa/)
+### [salsa](./skills/salsa/)
 
 Salsa guidance for building incremental Rust systems: databases, tracked functions, input/tracked/interned structs, query pipelines, accumulators, cancellation, LSP integration, memory management, cycles, durability, and production architecture.
 
-### [reducing-entropy](./reducing-entropy/)
+### [reducing-entropy](./skills/reducing-entropy/)
 
 Helps you evaluate designs, review code, and refactor with a bias toward deletion. The core question: "What does the codebase look like *after*?"
 
@@ -149,35 +134,35 @@ Uses a "Three Questions" framework: What's the smallest codebase that solves thi
 
 Includes "mindsets" with references of ideas and writings from Rich Hickey (simplicity vs. ease), Simon Willison (PAGNI—what's expensive to add later), and data-oriented design principles. Loads at least one mindset before starting.
 
-### [statler-and-waldorf](./statler-and-waldorf/)
+### [statler-and-waldorf](./skills/statler-and-waldorf/)
 
 User-invoked (`/statler-and-waldorf`) dual cross-provider steelman check for when a plan, strategy, or pitch starts sounding too smooth. Dispatches two fresh, read-only frontier models from different families at high effort with an identical neutral brief, requires direct evidence verification, and synthesizes convergence, divergence, punctured assumptions, and blind spots.
 
-### [step-back](./step-back/)
+### [step-back](./skills/step-back/)
 
 User-invoked (`/step-back`) circuit breaker for stopping mid-session when work is drifting into accidental complexity, XY problems, speculative generality, or uncalibrated caution. Read-only first-principles check on goal, blast radius, Chesterton's Fence, and the simplest direct path — with an optional `outside`/`fresh`/`<model>` cold read from a fresh frontier model.
 
-### [svelte5](./svelte5/)
+### [svelte5](./skills/svelte5/)
 
 Svelte 5 guidance covering runes (`$state`, `$derived`, `$effect`, `$props`, `$bindable`), class-based state patterns, context API usage, and Svelte 4→5 migration defaults.
 
-### [sveltekit](./sveltekit/)
+### [sveltekit](./skills/sveltekit/)
 
 SvelteKit routing, layouts, data loading, actions, authentication patterns, form validation, and remote functions (`command()`, `query()`, `form()`).
 
-### [writing](./writing/)
+### [writing](./skills/writing/)
 
-Decides who a piece of writing is for, then routes to the skill for that reader: [writing-for-humans](./writing-for-humans/) for prose, [writing-documentation](./writing-documentation/) for READMEs and `docs/`, [writing-error-messages](./writing-error-messages/) for error copy, Matt Pocock's `writing-for-agents` for `AGENTS.md` and `SKILL.md`, and [llm-wiki](./llm-wiki/) for `wiki/`. Includes four rules that hold for people and agents alike.
+Decides who a piece of writing is for, then routes to the skill for that reader: [writing-for-humans](./skills/writing-for-humans/) for prose, [writing-documentation](./skills/writing-documentation/) for READMEs and `docs/`, [writing-error-messages](./skills/writing-error-messages/) for error copy, Matt Pocock's `writing-for-agents` for `AGENTS.md` and `SKILL.md`, and [llm-wiki](./skills/llm-wiki/) for `wiki/`. Includes four rules that hold for people and agents alike.
 
-### [writing-documentation](./writing-documentation/)
+### [writing-documentation](./skills/writing-documentation/)
 
 Project documentation: `README.md` files and `docs/` trees. READMEs are treated as people-only orientation, checked against the repo, with templates for open source, personal, internal, and config projects. `docs/` is organized with the Diátaxis framework (tutorials, how-to guides, reference, explanation).
 
-### [writing-for-humans](./writing-for-humans/)
+### [writing-for-humans](./skills/writing-for-humans/)
 
 Prose rules for anything a person reads, the human-facing counterpart to Matt Pocock's `writing-for-agents`. Built on Orwell's "Politics and the English Language" and Strunk's *Elements of Style*, with nine rules, a swap-test edit pass, and an AI writing trope catalog.
 
-### [writing-error-messages](./writing-error-messages/)
+### [writing-error-messages](./skills/writing-error-messages/)
 
 Write and review human-facing software error messages: UI failures, form validation, auth and account-recovery copy, retry/support paths, CLI errors, and API errors humans will read.
 
