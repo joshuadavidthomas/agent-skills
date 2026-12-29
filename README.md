@@ -134,6 +134,10 @@ Uses a "Three Questions" framework: What's the smallest codebase that solves thi
 
 Includes "mindsets" with references of ideas and writings from Rich Hickey (simplicity vs. ease), Simon Willison (PAGNI—what's expensive to add later), and data-oriented design principles. Loads at least one mindset before starting.
 
+### [show-me-the-receipts](./skills/show-me-the-receipts/)
+
+User-invoked (`/show-me-the-receipts`) dual cross-provider claim-vs-reality audit for breaking a rubber-stamp LGTM routine after a fast build streak. Dispatches two fresh, read-only frontier models from different families at high effort starting from the session's "done" and "verified" claims, requires live boundary execution (`[RAN]` vs `[READ]`), and surfaces half-shipped work, test theater, placebo knobs, and overstated status updates.
+
 ### [statler-and-waldorf](./skills/statler-and-waldorf/)
 
 User-invoked (`/statler-and-waldorf`) dual cross-provider steelman check for when a plan, strategy, or pitch starts sounding too smooth. Dispatches two fresh, read-only frontier models from different families at high effort with an identical neutral brief, requires direct evidence verification, and synthesizes convergence, divergence, punctured assumptions, and blind spots.
